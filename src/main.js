@@ -202,8 +202,6 @@ function renderInstall() {
   let html = '';
   if (activeTab === 0) {
     html = `<ol class="timeline">${d.fresh.map(([a, b]) => `<li><b>${esc(a)}</b><p class="muted">${esc(b)}</p></li>`).join('')}</ol>`;
-  } else if (activeTab === 1) {
-    html = `<p class="callout">${esc(d.migrateNote)}</p><ol class="timeline">${d.migrate.map((x) => `<li><p>${esc(x)}</p></li>`).join('')}</ol>`;
   } else {
     html = `${codeBlock('git clone https://github.com/MedRAM-RAM/Jellyarr.git\ncd Jellyarr')}${codeBlock('./gradlew testDebugUnitTest   # unit tests\n./gradlew assembleDebug       # debug APK (arm64-v8a)')}<p class="muted mono small">${esc(d.buildReq)}</p>`;
   }
