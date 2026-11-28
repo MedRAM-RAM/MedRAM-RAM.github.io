@@ -155,6 +155,7 @@ function runSync() {
 const FEAT_ICONS = [
   'M12 2a5 5 0 0 1 5 5v2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v2h6V7a3 3 0 0 0-3-3Zm0 9a2 2 0 0 0-1 3.7V18h2v-1.3A2 2 0 0 0 12 13Z',
   'M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z',
+  'M3 17h8v2H3zm0-6h4v2H3zm0-6h12v2H3zm12 6h6v2h-6zm-4 6h10v2H11zM13 3h2v6h-2zM9 9h2v6H9zm8 6h2v6h-2z',
   'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm0 2v8h12V4zm2 11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z',
   'M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm6 6h6v2H9z',
   'M13 2 4 14h6l-1 8 9-12h-6z',
