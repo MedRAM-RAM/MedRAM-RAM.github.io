@@ -3,15 +3,15 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-56-3.1.2',
-  name: 'Jellyarr 3.1.2 (build 56)',
+  tag: 'build-58-3.1.3',
+  name: 'Jellyarr 3.1.3 (build 58)',
   date: '2026-11-28',
-  apkName: 'Jellyarr-v3.1.2-debug-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-56-3.1.2/Jellyarr-v3.1.2-debug-universal.apk`,
+  apkName: 'Jellyarr-v3.1.3-debug-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-58-3.1.3/Jellyarr-v3.1.3-debug-universal.apk`,
   sizeMb: '150.6',
-  shaUrl: `${REPO}/releases/download/build-56-3.1.2/Jellyarr-v3.1.2-debug-universal.apk.sha256`,
+  shaUrl: `${REPO}/releases/download/build-58-3.1.3/Jellyarr-v3.1.3-debug-universal.apk.sha256`,
   prerelease: true,
-  url: `${REPO}/releases/tag/build-56-3.1.2`,
+  url: `${REPO}/releases/tag/build-58-3.1.3`,
 };
 
 export const SERVICES = [
@@ -181,6 +181,7 @@ export const T = {
       'Jellyarr لا يستضيف أي وسائط ولا يفهرسها ولا يوزعها. الخدمات المرافقة أدوات عامة، وأنت مسؤول عن استخدامها فقط مع محتوى يحق لك تنزيله والاحتفاظ به. Jellyarr مشروع مستقل وغير تابع لـ Jellyfin أو مشاريع Servarr أو Transmission أو Termux أو Microsoft أو Google.',
     credits: 'مبني على Fishbowl لـ Sujal Achari (GPLv3) · تطوير MedRAM',
     license: 'رخصة GNU GPL v3.0',
+    addonCfg: 'إعداد إضافة Stremio',
   },
   en: {
     dir: 'ltr',
@@ -330,5 +331,6 @@ export const T = {
       'Jellyarr does not host, index or distribute any media. The companion services are general-purpose tools; you are responsible for using them only with content you are allowed to download and keep. Jellyarr is an independent project and is not affiliated with Jellyfin, the Servarr projects, Transmission, Termux, Microsoft or Google.',
     credits: 'Based on Fishbowl by Sujal Achari (GPLv3) · Developed by MedRAM',
     license: 'GNU GPL v3.0 License',
+    addonCfg: 'Stremio addon setup',
   },
 };
