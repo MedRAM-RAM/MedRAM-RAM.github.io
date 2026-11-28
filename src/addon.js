@@ -190,3 +190,6 @@ $('#langBtn').addEventListener('click', () => {
 $('#install').addEventListener('click', (e) => { if ($('#install').classList.contains('disabled')) e.preventDefault(); });
 
 renderAll();
+
+// Drop the one-time cache-busting parameter the 404 page may have added.
+if (new URLSearchParams(location.search).has('_r')) history.replaceState(null, '', location.pathname);

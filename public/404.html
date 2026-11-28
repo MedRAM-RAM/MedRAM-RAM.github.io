@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Jellyarr — 404</title>
+    <script>
+      // A page published moments ago can still be answered from a cached 404 (GitHub Pages caches for 10 minutes).
+      // Ask once more with a fresh query string, which skips that cache; give up after one try.
+      (function () {
+        var u = new URL(location.href);
+        if (!u.searchParams.has('_r')) {
+          if (!/\.[a-z0-9]+$/i.test(u.pathname) && !u.pathname.endsWith('/')) u.pathname += '/';
+          u.searchParams.set('_r', Date.now().toString(36));
+          location.replace(u.toString());
+        }
+      })();
+    </script>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; color: #f2f5f8; font: 16px/1.6 system-ui, sans-serif; }
+      main { min-height: 100%; display: grid; place-content: center; text-align: center; padding: 24px; }
+      a { color: #00a4dc; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>404</h1>
+      <p>هذه الصفحة غير موجودة · This page does not exist</p>
+      <p><a href="/">Jellyarr</a> · <a href="/addon/">إعداد إضافة Stremio · Addon setup</a></p>
+    </main>
+  </body>
+</html>
