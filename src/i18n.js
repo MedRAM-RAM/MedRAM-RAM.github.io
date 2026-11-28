@@ -114,6 +114,7 @@ export const T = {
     feats: [
       ['حساب واحد لكل الخدمات', 'اسم مستخدم وكلمة مرور واحدة تحمي Jellyfin وSonarr وRadarr وProwlarr وTransmission من إعدادات الأمان والهوية. تسجيل الخروج يُخرجك فعلاً من كل الواجهات.'],
       ['عملاء مدمجون بالكامل', 'المكتبة، الإضافة، البحث التفاعلي، التقويم، الطابور، السجل، المطلوب والنظام. شاشات كاملة لكل خدمة داخل التطبيق، بدون فتح المتصفح.'],
+      ['إعدادات جاهزة بضغطة', 'اختر من SETUP PRESETS مفهرسات Prowlarr عامة (تُختبر عند الإضافة) وملفات جودة لـ Radarr وSonarr بأحجام مناسبة: موفّر 720p، متوازن 1080p، عالٍ 4K، مع فلاتر تحجب CAM و3D والترجمة المدمجة. لا تُمَس ملفاتك الخاصة.'],
       ['تخزين متعدد الأقراص', 'شاهد مكتباتك بمساراتها وأحجامها والقرص الذي تعيش عليه، وانقلها إلى بطاقة SD أو قرص USB ليُحدَّث Jellyfin وRadarr وSonarr تلقائياً.'],
       ['تنظيم الملفات', 'خيارات التسمية والاستيراد لـ Radarr وSonarr في مكان واحد، وزر Organize لإعادة تسمية كل الملفات، واستيراد من مجلد بالنقل أو النسخ.'],
       ['أتمتة ذكية', 'تنظيف وإعادة فحص تلقائي في Transmission، بحث تلقائي عن الحلقات المفقودة، ووضع Wi-Fi فقط.'],
@@ -149,7 +150,7 @@ export const T = {
       ['امنح الصلاحيات', 'اسمح بالوصول لكل الملفات لتقرأ الخدمات وتكتب في مجلدات الوسائط، واجعل استخدام البطارية غير مقيّد حتى لا يوقف أندرويد الخادم.'],
       ['التجهيز الأول', 'افتح Jellyarr وانتظر قليلاً حتى تُفك البيئة التشغيلية لمرة واحدة.'],
       ['أنشئ الحساب الموحّد', 'أدخل اسم المستخدم وكلمة المرور عند الطلب، ثم اضغط START SERVER.'],
-      ['ثبّت الخدمات واربطها', 'من تبويب Media ثبّت الخدمات التي تريدها ثم اضغط SYNC STACK. يصبح Jellyfin متاحاً على http://<phone-ip>:8096.'],
+      ['ثبّت الخدمات واربطها', 'من تبويب Media ثبّت الخدمات التي تريدها ثم اضغط SYNC STACK، واختيارياً SETUP PRESETS لإضافة المفهرسات وملف جودة. يصبح Jellyfin متاحاً على http://<phone-ip>:8096.'],
     ],
     migrateNote: 'منذ الإصدار 3.0.0 أصبح معرّف التطبيق com.jellyarr.app بدلاً من com.fishbowl.app، لذلك يُثبَّت كتطبيق جديد:',
     migrate: [
@@ -269,6 +270,7 @@ export const T = {
     feats: [
       ['One account for every service', 'A single username and password protects Jellyfin, Sonarr, Radarr, Prowlarr and Transmission from Settings › Security & Identity. Signing out really signs you out.'],
       ['Full built-in clients', 'Library, add, interactive search, calendar, queue, history, wanted and system. Complete screens for each service, no browser tabs.'],
+      ['Ready-made setup presets', 'Pick Prowlarr public indexers (tested when added) and Radarr/Sonarr quality profiles with sensible size limits from SETUP PRESETS: Saver 720p, Balanced 1080p, High 4K, plus filters that block CAM, 3D and hardcoded subs. Your own profiles are never touched.'],
       ['Multi-drive storage', 'See libraries by path, size and drive. Move them to an SD card or USB drive and Jellyfin, Radarr and Sonarr update automatically.'],
       ['File management', 'Radarr and Sonarr naming and import options in one place, one-tap Organize renaming, and import from a folder with Move or Copy.'],
       ['Smart automation', 'Transmission auto-cleanup and auto-recheck, automatic missing-episode search, Wi-Fi-only mode.'],
@@ -304,7 +306,7 @@ export const T = {
       ['Grant permissions', 'Allow All files access so services can read and write your media, and set battery usage to Unrestricted so Android keeps the server alive.'],
       ['First-run setup', 'Open Jellyarr and wait a moment while the runtime is unpacked, once.'],
       ['Create the unified account', 'Enter a username and password when asked, then tap START SERVER.'],
-      ['Install & wire services', 'Install the services you want from the Media tab and tap SYNC STACK. Jellyfin is then at http://<phone-ip>:8096.'],
+      ['Install & wire services', 'Install the services you want from the Media tab and tap SYNC STACK, and optionally SETUP PRESETS for indexers and a quality profile. Jellyfin is then at http://<phone-ip>:8096.'],
     ],
     migrateNote: 'Since 3.0.0 the app id is com.jellyarr.app (it was com.fishbowl.app), so Android installs it as a new app:',
     migrate: [
