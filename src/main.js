@@ -14,6 +14,11 @@ const savedLang = store.get('jellyarr-lang');
 let lang = urlLang === 'en' || urlLang === 'ar' ? urlLang : savedLang === 'en' ? 'en' : 'ar';
 
 let activeSvc = 'jellyfin';
+
+/** The service's own logo, the same image the app shows. */
+function logo(s, extra = '') {
+  return `<span class="glyph logo${extra}" style="--c:${s.color}"><img src="icons/${s.id}.png" alt="" width="64" height="64" loading="lazy" decoding="async" /></span>`;
+}
 let activeTab = 0;
 let release = { ...FALLBACK_RELEASE, live: false };
 let syncState = { running: false, step: -1, done: false };
@@ -39,7 +44,7 @@ function applyStatic() {
 
 /* ---------- phone preview ---------- */
 function renderPhone() {
-  $('#phoneGlyphs').innerHTML = SERVICES.map((s) => `<span class="glyph" style="--c:${s.color}">${s.glyph}</span>`).join('');
+  $('#phoneGlyphs').innerHTML = SERVICES.map((s) => logo(s)).join('');
   const glyphs = [...document.querySelectorAll('#phoneGlyphs .glyph')];
   let n = 0;
   const light = () => {
@@ -61,37 +66,54 @@ function renderPhone() {
   }, 1000);
 }
 
-/* ---------- stack explorer ---------- */
-function renderStack() {
-  const d = t();
-  $('#svcTabs').innerHTML = SERVICES.map(
-    (s) => `<button type="button" role="tab" class="svc-tab${s.id === activeSvc ? ' active' : ''}" data-id="${s.id}" aria-selected="${s.id === activeSvc}" style="--c:${s.color}">
-      <span class="glyph on">${s.glyph}</span>
-      <span class="svc-tab-txt"><b>${s.name}</b><small>${esc(d.svc[s.id].role)}</small></span>
-      <span class="port mono">:${s.port}</span>
-    </button>`,
-  ).join('');
-  const s = SERVICES.find((x) => x.id === activeSvc);
-  const info = d.svc[s.id];
-  const panel = $('#svcPanel');
-  panel.style.setProperty('--c', s.color);
-  panel.innerHTML = `
-    <div class="panel-top">
-      <span class="glyph big on">${s.glyph}</span>
-      <div><h3>${s.name}</h3><p class="muted">${esc(info.role)}</p></div>
-    </div>
+/* ---------- stack explorer (accordion: the details open in place) ---------- */
+function panelHtml(s, info, d) {
+  return `<div class="svc-panel">
     <p class="panel-about">${esc(info.about)}</p>
     <div class="addr mono" dir="ltr"><span class="muted">${esc(d.stackLan)}</span><code>http://192.168.1.20:<b>${s.port}</b></code></div>
     <h4>${esc(d.stackScreens)}</h4>
     <ul class="chips">${info.screens.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h4>${esc(d.stackSync)}</h4>
-    <p class="muted">${esc(info.sync)}</p>`;
-  panel.classList.remove('swap');
-  void panel.offsetWidth;
-  panel.classList.add('swap');
+    <p class="muted">${esc(info.sync)}</p>
+  </div>`;
+}
+function renderStack() {
+  const d = t();
+  $('#svcTabs').innerHTML = SERVICES.map((s) => {
+    const open = s.id === activeSvc;
+    return `<div class="svc-item${open ? ' open' : ''}" style="--c:${s.color}">
+      <button type="button" class="svc-tab${open ? ' active' : ''}" data-id="${s.id}" aria-expanded="${open}" aria-controls="svc-${s.id}">
+        ${logo(s, ' on')}
+        <span class="svc-tab-txt"><b>${s.name}</b><small>${esc(d.svc[s.id].role)}</small></span>
+        <span class="port mono">:${s.port}</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="svc-body" id="svc-${s.id}" role="region"><div class="svc-body-in">${panelHtml(s, d.svc[s.id], d)}</div></div>
+    </div>`;
+  }).join('');
+}
+/** Opens one service (closing the others) without rebuilding, so the height animates. */
+function toggleSvc(id) {
+  activeSvc = activeSvc === id ? null : id;
+  document.querySelectorAll('#svcTabs .svc-item').forEach((it) => {
+    const tab = it.querySelector('.svc-tab');
+    const open = tab.dataset.id === activeSvc;
+    it.classList.toggle('open', open);
+    tab.classList.toggle('active', open);
+    tab.setAttribute('aria-expanded', String(open));
+  });
 }
 
-/* ---------- SYNC STACK diagram ---------- */
+/* ---------- FULL SYNC diagram ---------- */
+// Services each sync step works on: lit in the diagram while that step's sentence is shown.
+const STEP_NODES = [
+  ['jellyfin', 'sonarr', 'radarr', 'transmission'],
+  ['jellyfin', 'sonarr', 'radarr', 'prowlarr', 'transmission'],
+  ['sonarr', 'radarr', 'transmission'],
+  ['prowlarr', 'sonarr', 'radarr'],
+  ['sonarr', 'radarr'],
+  ['jellyfin', 'sonarr', 'radarr'],
+];
 const POS = { jellyfin: [50, 8], sonarr: [12, 38], radarr: [88, 38], prowlarr: [50, 92], transmission: [50, 62] };
 function buildDiagram() {
   const dia = $('#diagram');
@@ -101,7 +123,7 @@ function buildDiagram() {
     el.className = 'node';
     el.dataset.id = s.id;
     el.style.cssText = `--c:${s.color};left:${POS[s.id][0]}%;top:${POS[s.id][1]}%`;
-    el.innerHTML = `<span class="glyph on">${s.glyph}</span><span class="mono small">:${s.port}</span>`;
+    el.innerHTML = `${logo(s, ' on')}<span class="mono small">:${s.port}</span>`;
     dia.appendChild(el);
   });
   // hub sits between nodes; it's positioned via CSS
@@ -132,7 +154,22 @@ function renderSync() {
   $('#syncBtnLabel').textContent = syncState.done ? d.syncAgain : d.syncBtn;
   $('#syncBtn').disabled = syncState.running;
   $('#syncStatus').textContent = syncState.done ? `✓ ${d.syncDone}` : syncState.running ? `${syncState.step + 1}/${total}` : '';
-  document.querySelectorAll('#diagram .node').forEach((n) => n.classList.toggle('live', syncState.done || syncState.step >= 1));
+  const cur = syncState.running ? STEP_NODES[syncState.step] || [] : [];
+  document.querySelectorAll('#diagram .node').forEach((n) => {
+    n.classList.toggle('live', syncState.done || syncState.step >= 1);
+    n.classList.toggle('focus', cur.includes(n.dataset.id));
+  });
+  // The current sentence is also shown inside the diagram, so the animation and its explanation are on screen together.
+  const cap = $('#diaCap');
+  const text = syncState.done ? `✓ ${d.syncDone}` : syncState.running ? d.syncSteps[syncState.step] || '' : '';
+  if (cap.dataset.text !== text) {
+    cap.dataset.text = text;
+    cap.innerHTML = text ? `<span class="mono">${syncState.done ? '' : `${syncState.step + 1}/${total}`}</span><b>${esc(text)}</b>` : '';
+    cap.classList.toggle('show', !!text);
+    cap.classList.remove('pop');
+    void cap.offsetWidth;
+    cap.classList.add('pop');
+  }
   drawLinks();
 }
 function runSync() {
@@ -172,7 +209,7 @@ function renderFeatures() {
       <h3>${esc(title)}</h3><p>${esc(body)}</p></article>`)
     .join('');
   $('#wList').innerHTML = SERVICES.map((s, i) => `<span>● ${s.name}:${s.port} <span class="dim">(${i === 0 ? 'up' : `0m ${String(8 + i * 4).padStart(2, '0')}s`})</span></span>`).join('');
-  $('#wTiles').innerHTML = SERVICES.map((s) => `<span class="w-tile" style="--c:${s.color}"><i></i>${s.glyph}</span>`).join('');
+  $('#wTiles').innerHTML = SERVICES.map((s) => `<span class="w-tile" style="--c:${s.color}"><i></i><img src="icons/${s.id}.png" alt="${s.name}" width="40" height="40" loading="lazy" /></span>`).join('');
 }
 
 /* ---------- storage ---------- */
@@ -296,7 +333,7 @@ function renderAll() {
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
   const tab = e.target.closest('.svc-tab');
-  if (tab) { activeSvc = tab.dataset.id; renderStack(); return; }
+  if (tab) { toggleSvc(tab.dataset.id); return; }
   const itab = e.target.closest('.tab');
   if (itab) { activeTab = +itab.dataset.i; renderInstall(); return; }
   const cp = e.target.closest('.copy');
@@ -328,11 +365,10 @@ window.addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', w
 $('#svcTabs').addEventListener('keydown', (e) => {
   if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
   e.preventDefault();
-  const i = SERVICES.findIndex((s) => s.id === activeSvc);
+  const focused = document.activeElement?.closest?.('.svc-tab')?.dataset.id || activeSvc || SERVICES[0].id;
+  const i = SERVICES.findIndex((s) => s.id === focused);
   const dir = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
-  activeSvc = SERVICES[(i + dir + SERVICES.length) % SERVICES.length].id;
-  renderStack();
-  $(`.svc-tab[data-id="${activeSvc}"]`).focus();
+  $(`.svc-tab[data-id="${SERVICES[(i + dir + SERVICES.length) % SERVICES.length].id}"]`).focus();
 });
 
 buildDiagram();
