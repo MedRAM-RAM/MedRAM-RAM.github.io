@@ -49,7 +49,7 @@ export const T = {
     heroPills: ['بدون روت', 'بدون Docker', 'بدون سحابة', 'مفتوح المصدر GPLv3'],
     heroPrimary: 'تحميل أحدث إصدار',
     heroSecondary: 'المصدر على GitHub',
-    phone: { running: 'الخادم يعمل', uptime: 'مدة التشغيل', services: 'الخدمات', active: 'نشطة', open: 'فتح JELLYFIN', restart: 'إعادة تشغيل', stop: 'إيقاف', tailscale: 'غير مفعّل' },
+    phone: { running: 'الخادم يعمل', uptime: 'مدة التشغيل', services: 'الخدمات', active: 'نشطة', open: 'فتح JELLYFIN', restart: 'إعادة تشغيل', stop: 'إيقاف' },
     stats: [
       ['5', 'خدمات أصلية متكاملة'],
       ['1', 'حساب موحّد لكل الواجهات'],
@@ -199,7 +199,7 @@ export const T = {
     heroPills: ['No root', 'No Docker', 'No cloud', 'Open source, GPLv3'],
     heroPrimary: 'Download latest release',
     heroSecondary: 'Source on GitHub',
-    phone: { running: 'Server running', uptime: 'Uptime', services: 'Services', active: 'Active', open: 'OPEN JELLYFIN', restart: 'Restart', stop: 'Stop', tailscale: 'not active' },
+    phone: { running: 'Server running', uptime: 'Uptime', services: 'Services', active: 'Active', open: 'OPEN JELLYFIN', restart: 'Restart', stop: 'Stop' },
     stats: [
       ['5', 'Native services, integrated'],
       ['1', 'Account for every web UI'],
