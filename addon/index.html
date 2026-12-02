@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jellyarr Addon — Configure</title>
-    <meta name="description" content="Configure the Jellyarr Stremio addon: the settings go inside the addon URL." />
+    <title>Jellyarr — Stremio &amp; Nuvio addon setup</title>
+    <meta name="description" content="Jellyarr (jellyarr.medram.win): set up the Jellyarr addon for Stremio and Nuvio. Your Jellyfin library and subtitles; the settings go inside the addon URL." />
+    <link rel="canonical" href="https://jellyarr.medram.win/addon/" />
+    <meta property="og:site_name" content="Jellyarr" />
+    <meta property="og:title" content="Jellyarr — Stremio &amp; Nuvio addon setup" />
+    <meta property="og:url" content="https://jellyarr.medram.win/addon/" />
     <meta name="theme-color" content="#000000" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
@@ -15,10 +19,16 @@
   </head>
   <body>
     <header class="top">
-      <a class="brand" href="../"><img src="../logo.svg" alt="" width="30" height="30" /><span>Jellyarr</span></a>
+      <a class="brand" href="../" aria-label="Jellyarr"><img src="../logo.svg" alt="" width="34" height="34" /><span>Jellyarr</span></a>
+      <nav class="top-links" aria-label="Jellyarr">
+        <a href="../" data-t="navHome"></a>
+        <a href="../#download" data-t="navDl"></a>
+        <a href="https://github.com/MedRAM-RAM/Jellyarr" target="_blank" rel="noopener">GitHub</a>
+      </nav>
       <button class="lang" id="langBtn" type="button">EN</button>
     </header>
     <main class="wrap">
+      <p class="eyebrow"><a href="../">jellyarr.medram.win</a> · <span data-t="siteLine"></span></p>
       <h1 data-t="title"></h1>
       <p class="lead" data-t="lead"></p>
       <form id="form" autocomplete="off" novalidate></form>
@@ -34,6 +44,11 @@
         <p class="note" data-t="secret"></p>
       </section>
     </main>
+    <footer class="foot wrap">
+      <a class="brand" href="../"><img src="../logo.svg" alt="" width="26" height="26" /><span>Jellyarr</span></a>
+      <p class="muted" data-t="footer"></p>
+      <p class="muted" data-t="credits"></p>
+    </footer>
     <script type="module" src="../src/addon.js"></script>
   </body>
 </html>
