@@ -4,9 +4,12 @@
 
 const T = {
   ar: {
-    title: 'إعداد إضافة Jellyarr',
+    title: 'إضافة Jellyarr لـ Stremio وNuvio',
+    siteLine: 'الموقع الرسمي لتطبيق Jellyarr', navHome: 'الموقع الرئيسي', navDl: 'تنزيل التطبيق',
+    footer: 'Jellyarr: خادم وسائط منزلي على هاتفك (Jellyfin وSonarr وRadarr وProwlarr وTransmission). هذه الصفحة تُعدّ رابط إضافته لـ Stremio وNuvio.',
+    credits: 'مبني على Fishbowl لـ Sujal Achari (GPLv3) · تطوير MedRAM',
     lead: 'تشغّل الإضافة مكتبة Jellyfin وتقدّم الترجمات. اختر الإعدادات ثم ثبّت. تُحفظ الإعدادات داخل رابط الإضافة نفسه كما في إضافات Stremio الأخرى، فلكل رابط إعداداته. الإضافة تعمل من هاتفك على شبكة البيت: يجب أن يكون الجهاز الذي يشغّل الفيديو على نفس شبكة Wi-Fi.',
-    gAddr: 'عنوان الإضافة', base: 'عنوان الإضافة من التطبيق', baseHint: 'من التطبيق: الإعدادات › Stremio و Nuvio › رابط الإضافة (LAN). يُقبل الرابط كاملاً مع manifest.json.',
+    gAddr: 'عنوان الإضافة', base: 'عنوان الإضافة من تطبيق Jellyarr', baseHint: 'من تطبيق Jellyarr: الإعدادات › الإضافات › Stremio و Nuvio › رابط الإضافة (LAN). يُقبل الرابط كاملاً مع manifest.json.',
     gSubs: 'الترجمة', subtitles: 'الترجمة', sub_langs: 'لغات الترجمة (رموز ثلاثية: ara,eng,fre)', sub_max: 'عدد الترجمات لكل لغة', sub_verify: 'فحص أفضل N لكل لغة', sub_budget: 'مهلة الفحص (ثوانٍ)', sub_min_acc: 'إخفاء ما تطابقه أقل من (%)',
     sub_sync: 'المزامنة التلقائية', ss_auto: 'تطبيق', ss_check: 'فحص فقط', ss_off: 'إيقاف', sub_hi: 'ترجمة ضعاف السمع', hi_any: 'سماح', hi_exclude: 'إخفاء', hi_prefer: 'تفضيل',
     sub_titles: 'التفاصيل في عنوان الترجمة', sub_osv3: 'OpenSubtitles V3 (مجاني بلا مفتاح)', sub_verify_oscom: 'فحص نتائج OpenSubtitles.com', sub_addons: 'إضافات ترجمة إضافية (رابط في كل سطر)',
@@ -17,9 +20,12 @@ const T = {
     httpWarn: 'هذا عنوان الشبكة المنزلية (http): زر التثبيت المباشر في Stremio يحتاج https، لذا انسخ الرابط والصقه في Stremio أو Nuvio › الإضافات.',
   },
   en: {
-    title: 'Configure the Jellyarr addon',
+    title: 'Jellyarr addon for Stremio and Nuvio',
+    siteLine: 'the official Jellyarr site', navHome: 'Main site', navDl: 'Download the app',
+    footer: 'Jellyarr: a home media server on your phone (Jellyfin, Sonarr, Radarr, Prowlarr, Transmission). This page builds its addon URL for Stremio and Nuvio.',
+    credits: 'Based on Fishbowl by Sujal Achari (GPLv3) · Developed by MedRAM',
     lead: 'The addon plays your Jellyfin library and provides subtitles. Pick the settings, then install. The settings travel inside the addon URL, like other Stremio addons, so each URL keeps its own. The addon runs on your phone on your home network: the device that plays must be on the same Wi-Fi.',
-    gAddr: 'Addon address', base: 'Addon address from the app', baseHint: 'In the app: Settings › Stremio & Nuvio › Addon URL (LAN). The full URL with manifest.json is fine.',
+    gAddr: 'Addon address', base: 'Addon address from the Jellyarr app', baseHint: 'In the Jellyarr app: Settings › Addons › Stremio & Nuvio › Addon URL (LAN). The full URL with manifest.json is fine.',
     gSubs: 'Subtitles', subtitles: 'Subtitles', sub_langs: 'Subtitle languages (3-letter codes: ara,eng,fre)', sub_max: 'Subtitles per language', sub_verify: 'Check the best N per language', sub_budget: 'Checking time limit (seconds)', sub_min_acc: 'Hide checked subtitles below (%)',
     sub_sync: 'Auto sync', ss_auto: 'Apply', ss_check: 'Check only', ss_off: 'Off', sub_hi: 'Hearing-impaired', hi_any: 'Allow', hi_exclude: 'Hide', hi_prefer: 'Prefer',
     sub_titles: 'Details in the subtitle title', sub_osv3: 'OpenSubtitles V3 (free, no key)', sub_verify_oscom: 'Check OpenSubtitles.com results', sub_addons: 'Extra subtitle addons (one URL per line)',

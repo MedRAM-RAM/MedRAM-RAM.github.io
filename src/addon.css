@@ -57,3 +57,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb
 .btn.primary { background: var(--accent); border-color: transparent; color: #001018; }
 .btn.disabled { opacity: 0.4; pointer-events: none; }
 .note { color: var(--muted); font-size: 0.82rem; margin: 12px 0 0; }
+
+.top-links { display: flex; gap: 16px; font-size: 0.9rem; }
+.top-links a { color: var(--text-2, var(--text)); text-decoration: none; }
+.top-links a:hover { color: var(--text); text-decoration: underline; }
+@media (max-width: 560px) { .top-links { display: none; } }
+.eyebrow { margin: 4px 0 0; font-size: 0.85rem; color: var(--text-2, var(--text)); }
+.eyebrow a { color: inherit; font-weight: 600; }
+.foot { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line-2, rgba(255,255,255,.1)); padding-top: 18px; padding-bottom: 36px; }
+.foot .muted { margin: 0; font-size: 0.82rem; opacity: 0.8; }
