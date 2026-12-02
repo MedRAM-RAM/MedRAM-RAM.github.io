@@ -10,7 +10,7 @@ export const FALLBACK_RELEASE = {
   apkUrl: `${REPO}/releases/download/build-76-3.5.1/Jellyarr-v3.5.1-debug-universal.apk`,
   sizeMb: '141.1',
   shaUrl: `${REPO}/releases/download/build-76-3.5.1/Jellyarr-v3.5.1-debug-universal.apk.sha256`,
-  prerelease: true,
+  prerelease: false,
   url: `${REPO}/releases/tag/build-76-3.5.1`,
 };
 
