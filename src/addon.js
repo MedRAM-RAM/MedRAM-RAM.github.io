@@ -7,8 +7,6 @@ const T = {
     title: 'إعداد إضافة Jellyarr',
     lead: 'اختر الإعدادات ثم ثبّت. تُحفظ الإعدادات داخل رابط الإضافة نفسه كما في إضافات Stremio الأخرى، فلكل رابط إعداداته. الإضافة تعمل من هاتفك على شبكة البيت: يجب أن يكون الجهاز الذي يشغّل الفيديو على نفس شبكة Wi-Fi.',
     gAddr: 'عنوان الإضافة', base: 'عنوان الإضافة من التطبيق', baseHint: 'من التطبيق: الإعدادات › Stremio و Nuvio › رابط الإضافة (LAN). يُقبل الرابط كاملاً مع manifest.json.',
-    gContent: 'المحتوى', catalogs: 'قوائم Jellyfin والقوائم الإضافية', torrents: 'تورنت من Prowlarr (عبر TorrServer)', max_torrents: 'أقصى عدد نتائج تورنت',
-    cat_addons: 'إضافات قوائم إضافية (رابط في كل سطر)',
     gSubs: 'الترجمة', subtitles: 'الترجمة', sub_langs: 'لغات الترجمة (رموز ثلاثية: ara,eng,fre)', sub_max: 'عدد الترجمات لكل لغة', sub_verify: 'فحص أفضل N لكل لغة', sub_budget: 'مهلة الفحص (ثوانٍ)', sub_min_acc: 'إخفاء ما تطابقه أقل من (%)',
     sub_sync: 'المزامنة التلقائية', ss_auto: 'تطبيق', ss_check: 'فحص فقط', ss_off: 'إيقاف', sub_hi: 'ترجمة ضعاف السمع', hi_any: 'سماح', hi_exclude: 'إخفاء', hi_prefer: 'تفضيل',
     sub_titles: 'التفاصيل في عنوان الترجمة', sub_osv3: 'OpenSubtitles V3 (مجاني بلا مفتاح)', sub_verify_oscom: 'فحص نتائج OpenSubtitles.com', sub_addons: 'إضافات ترجمة إضافية (رابط في كل سطر)',
@@ -22,8 +20,6 @@ const T = {
     title: 'Configure the Jellyarr addon',
     lead: 'Pick the settings, then install. The settings travel inside the addon URL, like other Stremio addons, so each URL keeps its own. The addon runs on your phone on your home network: the device that plays must be on the same Wi-Fi.',
     gAddr: 'Addon address', base: 'Addon address from the app', baseHint: 'In the app: Settings › Stremio & Nuvio › Addon URL (LAN). The full URL with manifest.json is fine.',
-    gContent: 'Content', catalogs: 'Jellyfin and extra catalogs', torrents: 'Prowlarr torrents (through TorrServer)', max_torrents: 'Most torrent results',
-    cat_addons: 'Extra catalog addons (one URL per line)',
     gSubs: 'Subtitles', subtitles: 'Subtitles', sub_langs: 'Subtitle languages (3-letter codes: ara,eng,fre)', sub_max: 'Subtitles per language', sub_verify: 'Check the best N per language', sub_budget: 'Checking time limit (seconds)', sub_min_acc: 'Hide checked subtitles below (%)',
     sub_sync: 'Auto sync', ss_auto: 'Apply', ss_check: 'Check only', ss_off: 'Off', sub_hi: 'Hearing-impaired', hi_any: 'Allow', hi_exclude: 'Hide', hi_prefer: 'Prefer',
     sub_titles: 'Details in the subtitle title', sub_osv3: 'OpenSubtitles V3 (free, no key)', sub_verify_oscom: 'Check OpenSubtitles.com results', sub_addons: 'Extra subtitle addons (one URL per line)',
@@ -38,10 +34,6 @@ const T = {
 // Same names and defaults as the app (StremioBridge).
 const FIELDS = [
   { g: 'gAddr', k: 'base', type: 'text', hint: 'baseHint', ltr: true },
-  { g: 'gContent', k: 'catalogs', type: 'bool', def: true },
-  { g: 'gContent', k: 'torrents', type: 'bool', def: true },
-  { g: 'gContent', k: 'max_torrents', type: 'int', def: 15, min: 1, max: 50 },
-  { g: 'gContent', k: 'cat_addons', type: 'area', def: '' },
   { g: 'gSubs', k: 'subtitles', type: 'bool', def: true },
   { g: 'gSubs', k: 'sub_langs', type: 'text', def: 'ara,eng', ltr: true },
   { g: 'gSubs', k: 'sub_max', type: 'int', def: 12, min: 1, max: 40 },
