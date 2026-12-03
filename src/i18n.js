@@ -3,15 +3,15 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-93-4.0.0',
-  name: 'Jellyarr 4.0.0 (build 93)',
+  tag: 'build-94-4.1.0',
+  name: 'Jellyarr 4.1.0 (build 94)',
   date: '2026-12-03',
-  apkName: 'Jellyarr-v4.0.0-debug-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-93-4.0.0/Jellyarr-v4.0.0-debug-universal.apk`,
+  apkName: 'Jellyarr-v4.1.0-debug-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-94-4.1.0/Jellyarr-v4.1.0-debug-universal.apk`,
   sizeMb: '149.3',
-  shaUrl: `${REPO}/releases/download/build-93-4.0.0/Jellyarr-v4.0.0-debug-universal.apk.sha256`,
-  prerelease: true,
-  url: `${REPO}/releases/tag/build-93-4.0.0`,
+  shaUrl: `${REPO}/releases/download/build-94-4.1.0/Jellyarr-v4.1.0-debug-universal.apk.sha256`,
+  prerelease: false,
+  url: `${REPO}/releases/tag/build-94-4.1.0`,
 };
 
 export const SERVICES = [
@@ -118,7 +118,7 @@ export const T = {
       ['تخزين متعدد الأقراص', 'شاهد مكتباتك بمساراتها وأحجامها والقرص الذي تعيش عليه، وانقلها إلى بطاقة SD أو قرص USB ليُحدَّث Jellyfin وRadarr وSonarr تلقائياً.'],
       ['تنظيم الملفات', 'خيارات التسمية والاستيراد لـ Radarr وSonarr في مكان واحد، وزر Organize لإعادة تسمية كل الملفات، واستيراد من مجلد بالنقل أو النسخ.'],
       ['أتمتة ذكية', 'تنظيف وإعادة فحص تلقائي في Transmission، بحث تلقائي عن الحلقات المفقودة، ووضع Wi-Fi فقط.'],
-      ['تحديثات داخل التطبيق', 'قناتا Stable وBeta، تنزيل في الخلفية، وتثبيت مباشر من الإشعار.'],
+      ['تحديثات داخل التطبيق', 'من الإصدارات المستقرة فقط، تنزيل في الخلفية، وتثبيت مباشر من الإشعار. يمكن إيقافها بخيار واحد.'],
       ['نسخ احتياطي واستعادة', 'نسخة كاملة لإعدادات وقواعد بيانات كل الخدمات، جاهزة للنقل إلى جهاز آخر.'],
       ['عربي وإنجليزي', 'واجهة كاملة من اليمين لليسار، وثيمات Material 3 منها الأسود AMOLED والألوان الديناميكية.'],
       ['ويدجت ومربع إعدادات سريعة', 'شغّل الخادم وأوقفه وتابع حالة الخدمات من الشاشة الرئيسية مباشرة.'],
@@ -270,7 +270,7 @@ export const T = {
       ['Multi-drive storage', 'See libraries by path, size and drive. Move them to an SD card or USB drive and Jellyfin, Radarr and Sonarr update automatically.'],
       ['File management', 'Radarr and Sonarr naming and import options in one place, one-tap Organize renaming, and import from a folder with Move or Copy.'],
       ['Smart automation', 'Transmission auto-cleanup and auto-recheck, automatic missing-episode search, Wi-Fi-only mode.'],
-      ['In-app updates', 'Stable and beta channels, background download, install straight from the notification.'],
+      ['In-app updates', 'Stable releases only, background download, install straight from the notification. One switch turns it off.'],
       ['Backup & restore', 'A full copy of every service configuration and database, ready to move to another device.'],
       ['Arabic & English', 'Full right-to-left layout, Material 3 themes including AMOLED black and dynamic colours.'],
       ['Widgets & quick tile', 'Start, stop and watch every service right from the home screen.'],
