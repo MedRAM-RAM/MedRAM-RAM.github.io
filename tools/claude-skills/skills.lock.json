@@ -1,0 +1,17 @@
+{
+  "comment": "Pinned third-party Claude Code skills. Change a pin here, then run python3 tools/claude-skills/sync_skills.py. See docs/CLAUDE_SKILLS.md.",
+  "skills": [
+    {
+      "name": "scrolltide-ai-studio",
+      "repo": "scrolltide/ai-studio-skill",
+      "commit": "c8f31ea93ee21ffc1531f7acdcc9a76d9775f062",
+      "path": "skills/scrolltide-ai-studio",
+      "license": "MIT (skill) + Scrolltide library terms (library/*.md)",
+      "why": "Scroll-driven websites (project site, landing pages), checked with checkpoint screenshots.",
+      "git_ignored": [
+        "library/[a-z]*.md"
+      ]
+    }
+  ],
+  "local": []
+}
