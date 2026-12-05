@@ -3,15 +3,15 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-94-4.1.0',
-  name: 'Jellyarr 4.1.0 (build 94)',
-  date: '2026-12-03',
-  apkName: 'Jellyarr-v4.1.0-debug-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-94-4.1.0/Jellyarr-v4.1.0-debug-universal.apk`,
+  tag: 'build-97-4.2.0',
+  name: 'Jellyarr 4.2.0 (build 97)',
+  date: '2026-12-05',
+  apkName: 'Jellyarr-v4.2.0-debug-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-97-4.2.0/Jellyarr-v4.2.0-debug-universal.apk`,
   sizeMb: '149.3',
-  shaUrl: `${REPO}/releases/download/build-94-4.1.0/Jellyarr-v4.1.0-debug-universal.apk.sha256`,
+  shaUrl: `${REPO}/releases/download/build-97-4.2.0/Jellyarr-v4.2.0-debug-universal.apk.sha256`,
   prerelease: false,
-  url: `${REPO}/releases/tag/build-94-4.1.0`,
+  url: `${REPO}/releases/tag/build-97-4.2.0`,
 };
 
 export const SERVICES = [
