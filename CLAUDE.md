@@ -13,3 +13,8 @@
 - Footer credit must stay: "مبني على Fishbowl لـ Sujal Achari (GPLv3) · تطوير MedRAM". Do not mention the old
   app (com.fishbowl.app, 2.x) anywhere else.
 - Service icons are the app's own logos in `public/icons/`.
+
+## Skills
+- `.claude/skills/scrolltide-ai-studio` (pinned in `tools/claude-skills/skills.lock.json`, see `docs/CLAUDE_SKILLS.md`):
+  use it for scroll moments and to check pages with its checkpoint screenshots. Keep the site's stack, brand and footer
+  credit; never put Scrolltide credits or download URLs in the site's files.
