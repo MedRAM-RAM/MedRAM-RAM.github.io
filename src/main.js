@@ -200,10 +200,25 @@ const FEAT_ICONS = [
   'M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4Zm0 2c4.4 0 7 1.5 7 2s-2.6 2-7 2-7-1.5-7-2 2.6-2 7-2Zm-7 5c1.7 1 4.2 1.5 7 1.5s5.3-.5 7-1.5v3c0 .5-2.6 2-7 2s-7-1.5-7-2zm0 6c1.7 1 4.2 1.5 7 1.5s5.3-.5 7-1.5v3c0 .5-2.6 2-7 2s-7-1.5-7-2z',
   'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15 15 0 0 0-1.3-3.9A8 8 0 0 1 18.9 8ZM12 4c.8 1.1 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.9 1.9-4ZM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15 15 0 0 0 1.3 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.3-3.9C8.8 5.3 8.4 6.6 8.1 8ZM12 20c-.8-1.1-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.9-1.9 4Zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4Zm.3 5.9c.6-1.2 1-2.5 1.3-3.9h3a8 8 0 0 1-4.3 3.9ZM16.3 14a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4z',
   'M4 4h7v5H4zm9 0h7v9h-7zM4 11h7v9H4zm9 4h7v5h-7z',
+  // discover
+  'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm4.5 3.5-6 3-3 6 6-3zM12 11a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z',
+  // stremio / nuvio addon (play)
+  'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm5 5v8l6-4z',
+  // trakt live sync
+  'M12 4a8 8 0 0 1 7.4 5H17v2h6V5h-2v2.3A10 10 0 0 0 2.1 11h2A8 8 0 0 1 12 4Zm7.9 9A8 8 0 0 1 4.6 15H7v-2H1v6h2v-2.3A10 10 0 0 0 21.9 13Z',
+  // trakt lists
+  'M3 5h2v2H3zm4 0h14v2H7zM3 11h2v2H3zm4 0h14v2H7zm-4 6h2v2H3zm4 0h8v2H7zm10-1 2 2 3-3 1.4 1.4L19 20.8 15.6 17.4z',
+  // optional services
+  'M7 7h10a5 5 0 0 1 0 10H7A5 5 0 0 1 7 7Zm10 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+  // auto import & recovery
+  'M11 3h2v9l3-3 1.4 1.4L12 15.8 6.6 10.4 8 9l3 3zM4 17h16v4H4z',
 ];
 function renderFeatures() {
-  $('#bento').innerHTML = t().feats
-    .map(([title, body], i) => `<article class="feat card reveal${i === 0 || i === 1 ? ' wide' : ''}">
+  const feats = t().feats;
+  // the first two and, when the last row would be half empty, the last two cards are double width
+  const wideLast = (feats.length - 2) % 4 === 2;
+  $('#bento').innerHTML = feats
+    .map(([title, body], i) => `<article class="feat card reveal${i < 2 || (wideLast && i >= feats.length - 2) ? ' wide' : ''}">
       <span class="feat-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${FEAT_ICONS[i]}"/></svg></span>
       <span class="feat-n mono">${String(i + 1).padStart(2, '0')}</span>
       <h3>${esc(title)}</h3><p>${esc(body)}</p></article>`)
