@@ -8,7 +8,7 @@ export const FALLBACK_RELEASE = {
   date: '2026-12-08',
   apkName: 'Jellyarr-v4.27.0-debug-universal.apk',
   apkUrl: `${REPO}/releases/download/build-139-4.27.0/Jellyarr-v4.27.0-debug-universal.apk`,
-  sizeMb: '19.9',
+  sizeMb: '15.3',
   shaUrl: `${REPO}/releases/download/build-139-4.27.0/Jellyarr-v4.27.0-debug-universal.apk.sha256`,
   prerelease: true,
   url: `${REPO}/releases/tag/build-139-4.27.0`,
