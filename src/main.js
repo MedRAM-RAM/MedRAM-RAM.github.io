@@ -274,7 +274,11 @@ async function loadRelease() {
     if (!r) throw new Error('no apk');
     const apk = r.assets.find((a) => a.name.endsWith('.apk') && /universal/i.test(a.name)) || r.assets.find((a) => a.name.endsWith('.apk'));
     const sha = r.assets.find((a) => a.name === `${apk.name}.sha256`) || r.assets.find((a) => a.name.endsWith('.sha256'));
+    const builds = r.assets
+      .filter((a) => a.name.endsWith('.apk') && /-(arm64-v8a|armeabi-v7a|x86_64)\.apk$/.test(a.name))
+      .map((a) => ({ abi: a.name.match(/-(arm64-v8a|armeabi-v7a|x86_64)\.apk$/)[1], url: a.browser_download_url, sizeMb: (a.size / 1048576).toFixed(1) }));
     release = {
+      builds,
       tag: r.tag_name,
       name: r.name || r.tag_name,
       date: (r.published_at || '').slice(0, 10),
@@ -294,7 +298,7 @@ async function loadRelease() {
 function renderRelease() {
   const d = t();
   const r = release;
-  $('#heroMeta').textContent = `${r.tag} · arm64-v8a · GPLv3`;
+  $('#heroMeta').textContent = `${r.tag} · arm64-v8a · armeabi-v7a · x86_64 · GPLv3`;
   $('#release').innerHTML = `
     <div class="rel-head">
       <img src="${import.meta.env.BASE_URL}logo.svg" alt="" width="56" height="56" />
@@ -317,6 +321,8 @@ function renderRelease() {
       <a class="btn btn-ghost" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(d.dlNotes)}</a>
       <a class="btn btn-link" href="${RELEASES}" target="_blank" rel="noopener">${esc(d.dlAll)} →</a>
     </div>
+    ${r.builds?.length ? `<p class="muted small" style="margin-top:14px">${esc(d.dlBuilds)}</p>
+    <div class="cta-row">${r.builds.map((b) => `<a class="btn btn-ghost" href="${esc(b.url)}" rel="noopener" dir="ltr">${esc(b.abi)} · ${esc(b.sizeMb)} MB</a>`).join('')}</div>` : ''}
     ${codeBlock(`sha256sum -c ${r.apkName}.sha256`)}`;
 }
 
