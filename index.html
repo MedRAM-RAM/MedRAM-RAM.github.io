@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+    <script>document.documentElement.classList.add('js')</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jellyarr — خادم Jellyfin وحزمة *arr كاملة في تطبيق أندرويد واحد</title>
     <meta name="description" content="حوّل هاتفك أو جهاز Android TV إلى خادم وسائط منزلي يضم Jellyfin وSonarr وRadarr وProwlarr وTransmission. بدون روت، بدون حاويات، بدون سحابة." />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#07081a" />
     <meta property="og:title" content="Jellyarr" />
     <meta property="og:description" content="Jellyfin + Sonarr + Radarr + Prowlarr + Transmission in one Android app. No root, no containers, no cloud." />
     <meta property="og:type" content="website" />
@@ -18,27 +19,25 @@
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow" aria-hidden="true"></div>
+    <a class="skip" href="#top" data-t="skip"></a>
 
     <header class="nav" id="nav">
       <div class="wrap nav-in">
         <a class="brand" href="#top" aria-label="Jellyarr">
-          <img src="/logo.svg" alt="" width="34" height="34" />
+          <img src="/logo.svg" alt="" width="32" height="32" />
           <span>Jellyarr</span>
         </a>
-        <nav class="nav-links" id="navLinks">
+        <nav class="nav-links" id="navLinks" aria-label="Sections">
+          <a href="#build" data-t="nav.build"></a>
           <a href="#stack" data-t="nav.stack"></a>
-          <a href="#sync" data-t="nav.sync"></a>
           <a href="#features" data-t="nav.features"></a>
-          <a href="#storage" data-t="nav.storage"></a>
           <a href="#install" data-t="nav.install"></a>
           <a href="#download" data-t="nav.download"></a>
         </nav>
         <div class="nav-actions">
           <button class="lang" id="langBtn" type="button" aria-label="Switch language"></button>
           <a class="btn btn-sm btn-primary" href="#download" data-t="navCta"></a>
-          <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+          <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
         </div>
       </div>
     </header>
@@ -47,12 +46,12 @@
       <!-- HERO -->
       <section class="hero wrap">
         <div class="hero-copy">
-          <span class="badge reveal"><i class="dot"></i><span data-t="heroBadge"></span></span>
-          <h1 class="reveal"><span data-t="heroTitleA"></span><br /><span class="grad" data-t="heroTitleB"></span></h1>
-          <p class="lead reveal" data-t="heroLead"></p>
-          <ul class="pills reveal" id="heroPills"></ul>
-          <div class="cta-row reveal">
-            <a class="btn btn-primary" href="#download" id="heroDl">
+          <p class="badge hero-in" style="--d:0"><i class="dot"></i><span id="heroBadge"></span></p>
+          <h1 class="hero-in" style="--d:1"><span data-t="heroTitleA"></span><br /><span class="hl" data-t="heroTitleB"></span></h1>
+          <p class="lead hero-in" style="--d:2" data-t="heroLead"></p>
+          <ul class="pills hero-in" style="--d:3" id="heroPills"></ul>
+          <div class="cta-row hero-in" style="--d:4">
+            <a class="btn btn-primary" href="#download">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Z"/></svg>
               <span data-t="heroPrimary"></span>
             </a>
@@ -61,146 +60,131 @@
               <span data-t="heroSecondary"></span>
             </a>
           </div>
-          <p class="hero-meta mono reveal" id="heroMeta">v3 · arm64-v8a · GPLv3</p>
+          <dl class="readouts hero-in" style="--d:5" dir="ltr">
+            <div><dt>BUILD</dt><dd id="roBuild">—</dd></div>
+            <div><dt>APK</dt><dd id="roSize">—</dd></div>
+            <div><dt>UPTIME</dt><dd id="roUptime">00:00:00</dd></div>
+          </dl>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="orbit" aria-hidden="true">
-            <span style="--i:0;--c:#00A4DC">Jfn</span>
-            <span style="--i:1;--c:#35C5F4">Srr</span>
-            <span style="--i:2;--c:#F5B841">Rrr</span>
-            <span style="--i:3;--c:#E8875B">Prr</span>
-            <span style="--i:4;--c:#E05252">Trr</span>
-          </div>
-          <div class="phone" aria-label="Jellyarr app preview">
+        <div class="hero-visual hero-in" style="--d:2">
+          <div class="phone" role="img" data-t-label="phoneLabel">
             <div class="phone-notch"></div>
-            <div class="screen">
-              <div class="app-top">
-                <img src="/logo.svg" alt="" width="22" height="22" />
-                <b>JELLYARR</b>
-                <span class="mono muted small">v4.67.0 · JF 12.4</span>
+            <div class="screen" id="phoneScreen">
+              <div class="app-bar">
+                <img src="/logo.svg" alt="" width="24" height="24" />
+                <b>Jellyarr</b>
+                <span class="mono small muted" id="phoneVer">v4</span>
               </div>
-              <div class="app-status">
-                <span class="live"><i></i><b data-t="phone.running"></b></span>
-                <span class="mono small"><span class="muted" data-t="phone.uptime"></span> <b id="uptime">0s</b></span>
+              <div class="app-card status">
+                <div class="row"><span class="live"><i></i><b data-t="phone.running"></b></span><span class="small muted"><span data-t="phone.uptime"></span> <b class="mono" id="uptime" dir="ltr">0s</b></span></div>
+                <div class="addr mono small" dir="ltr"><span class="muted">LAN</span> 192.168.1.20:8096</div>
               </div>
-              <div class="app-row"><i class="ok"></i><span class="mono muted">LAN</span><span class="mono">192.168.1.20:8096</span></div>
-              <div class="app-row"><i class="ok"></i><span class="mono muted">LOCAL</span><span class="mono">127.0.0.1:8096</span></div>
-              <div class="app-svc-head">
-                <span class="mono muted small" data-t="phone.services"></span>
-                <span class="mono small ok-t"><span id="svcCount">0</span> / 5 <span data-t="phone.active"></span></span>
+              <div class="app-card">
+                <div class="row"><b class="small" data-t="phone.services"></b><span class="small acc"><bdi class="mono" dir="ltr"><span id="svcCount">0</span>/5</bdi> <span data-t="phone.active"></span></span></div>
+                <div class="app-tiles" id="phoneTiles"></div>
               </div>
-              <div class="app-glyphs" id="phoneGlyphs"></div>
-              <div class="app-spacer"></div>
-              <div class="app-btn primary" data-t="phone.open"></div>
-              <div class="app-btns">
-                <div class="app-btn" data-t="phone.restart"></div>
-                <div class="app-btn danger" data-t="phone.stop"></div>
+              <div class="app-card">
+                <b class="small" data-t="phone.system"></b>
+                <div class="meters" id="meters"></div>
               </div>
-              <div class="app-tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+              <div class="app-btn" data-t="phone.open"></div>
+              <nav class="app-tabs" aria-hidden="true" id="phoneTabs"></nav>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="wrap stats" id="stats"></section>
+      <!-- THE SCROLL MOMENT: the home server builds itself -->
+      <section class="stage" id="build" aria-labelledby="build-title">
+        <div class="stage-pin">
+          <div class="wrap stage-in">
+            <div class="stage-copy">
+              <span class="eyebrow" data-t="buildEyebrow"></span>
+              <h2 id="build-title" data-t="buildTitle"></h2>
+              <div class="step" aria-live="polite">
+                <span class="step-n mono" id="stepN">01 / 06</span>
+                <p class="step-t" id="stepT"></p>
+              </div>
+              <ol class="step-bars" id="stepBars" aria-hidden="true"></ol>
+              <p class="online" aria-live="off"><span data-t="onlineLabel"></span> <bdi class="mono" dir="ltr"><b id="onlineN">0</b> / 5</bdi></p>
+            </div>
+            <div class="house-wrap">
+              <div class="house" id="house">
+                <svg class="house-line" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="560" y2="620">
+                      <stop offset="0" stop-color="#8B6CFF" /><stop offset="1" stop-color="#14C8E8" />
+                    </linearGradient>
+                  </defs>
+                  <path class="house-ghost" d="M300 30 L570 250 L570 590 Q570 620 540 620 L60 620 Q30 620 30 590 L30 250 Z" />
+                  <path class="house-ink" id="houseInk" pathLength="1" d="M300 30 L570 250 L570 590 Q570 620 540 620 L60 620 Q30 620 30 590 L30 250 Z" />
+                </svg>
+                <div class="units" id="units"></div>
+              </div>
+              <div class="lan" id="lan">
+                <svg class="lan-lines" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path id="lanL1" pathLength="1" d="M150 0 C150 20 50 20 50 40" />
+                  <path id="lanL2" pathLength="1" d="M150 0 L150 40" />
+                  <path id="lanL3" pathLength="1" d="M150 0 C150 20 250 20 250 40" />
+                </svg>
+                <ul class="devices" id="devices"></ul>
+                <p class="lan-cap mono small" dir="ltr">http://192.168.1.20:8096</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap stats" id="stats" aria-label="Numbers"></section>
 
       <!-- STACK -->
       <section class="section wrap" id="stack">
-        <header class="sec-head reveal">
+        <header class="sec-head" data-reveal>
           <span class="eyebrow" data-t="stackEyebrow"></span>
           <h2 data-t="stackTitle"></h2>
           <p class="lead" data-t="stackLead"></p>
         </header>
-        <div class="stack-grid">
-          <div class="svc-tabs reveal" id="svcTabs"></div>
-        </div>
-      </section>
-
-      <!-- SYNC -->
-      <section class="section wrap" id="sync">
-        <header class="sec-head reveal">
-          <span class="eyebrow" data-t="syncEyebrow"></span>
-          <h2 data-t="syncTitle"></h2>
-          <p class="lead" data-t="syncLead"></p>
-        </header>
-        <div class="sync-grid card reveal">
-          <div class="diagram" id="diagram">
-            <svg class="links" id="links" aria-hidden="true"></svg>
-            <div class="hub"><img src="/logo.svg" alt="" width="40" height="40" /><span class="small" data-t="stackPhone"></span></div>
-            <div class="dia-cap" id="diaCap" aria-live="polite"></div>
-          </div>
-          <div class="sync-side">
-            <ol class="steps" id="syncSteps"></ol>
-            <div class="progress"><i id="syncBar"></i></div>
-            <div class="sync-foot">
-              <button class="btn btn-primary" id="syncBtn" type="button">
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 0 1 7.4 5H17a1 1 0 1 0 0 2h4a1 1 0 0 0 1-1V6a1 1 0 1 0-2 0v1.4A10 10 0 0 0 2.1 11a1 1 0 0 0 2 .2A8 8 0 0 1 12 4Zm9.9 9a1 1 0 0 0-1.1.8A8 8 0 0 1 4.6 15H7a1 1 0 1 0 0-2H3a1 1 0 0 0-1 1v4a1 1 0 1 0 2 0v-1.4a10 10 0 0 0 17.9-3.5 1 1 0 0 0-1-1.1Z"/></svg>
-                <span id="syncBtnLabel"></span>
-              </button>
-              <span class="sync-status mono small" id="syncStatus"></span>
-            </div>
-          </div>
-        </div>
+        <div class="svc-tabs" id="svcTabs" data-reveal></div>
       </section>
 
       <!-- FEATURES -->
       <section class="section wrap" id="features">
-        <header class="sec-head reveal">
+        <header class="sec-head" data-reveal>
           <span class="eyebrow" data-t="featEyebrow"></span>
           <h2 data-t="featTitle"></h2>
         </header>
         <div class="bento" id="bento"></div>
-
-        <div class="widget-band card reveal">
-          <div>
-            <h3 data-t="widgetTitle"></h3>
-            <p class="muted" data-t="widgetLead"></p>
-          </div>
-          <div class="widgets">
-            <div class="w-big">
-              <div class="w-top">
-                <span class="w-brand"><img src="/logo.svg" alt="" width="20" height="20" /> JELLYARR</span>
-                <span class="mono ok-t small"><span id="wClock">00:00:00</span> ● <span data-t="widgetRunning"></span></span>
-              </div>
-              <div class="mono link-t">http://192.168.1.20:8096</div>
-              <div class="w-count"><b>5 / 5</b> <span data-t="widgetOnline"></span></div>
-              <div class="w-list mono small muted" id="wList"></div>
-              <div class="w-btns"><span class="dim">START</span><span style="color:#F5B841">RESTART</span><span style="color:#E05252">STOP</span><span style="color:#35C5F4">WEB UI</span></div>
-            </div>
-            <div class="w-tiles" id="wTiles"></div>
-          </div>
-        </div>
       </section>
 
       <!-- STORAGE -->
       <section class="section wrap" id="storage">
-        <header class="sec-head reveal">
-          <span class="eyebrow" data-t="storageEyebrow"></span>
-          <h2 data-t="storageTitle"></h2>
-          <p class="lead" data-t="storageLead"></p>
-        </header>
-        <div class="storage-grid">
-          <div class="tree card reveal" dir="ltr">
+        <div class="split">
+          <header class="sec-head" data-reveal>
+            <span class="eyebrow" data-t="storageEyebrow"></span>
+            <h2 data-t="storageTitle"></h2>
+            <p class="lead" data-t="storageLead"></p>
+            <div class="drives" id="drives"></div>
+          </header>
+          <div class="tree card" dir="ltr" data-reveal>
             <div class="tree-path mono">/storage/emulated/0/<b>JellyarrMedia</b>/</div>
             <ul id="tree"></ul>
           </div>
-          <div class="drives reveal" id="drives"></div>
         </div>
       </section>
 
       <!-- INSTALL -->
       <section class="section wrap" id="install">
-        <header class="sec-head reveal">
+        <header class="sec-head" data-reveal>
           <span class="eyebrow" data-t="installEyebrow"></span>
           <h2 data-t="installTitle"></h2>
         </header>
         <div class="install-grid">
-          <div class="card reveal">
+          <div class="card" data-reveal>
             <div class="tabs" id="tabs" role="tablist"></div>
-            <div class="tab-body" id="tabBody"></div>
+            <div class="tab-body" id="tabBody" role="tabpanel"></div>
           </div>
-          <aside class="card req reveal">
+          <aside class="card req" data-reveal style="--i:1">
             <h3 data-t="reqTitle"></h3>
             <dl id="reqs"></dl>
           </aside>
@@ -209,26 +193,28 @@
 
       <!-- DOWNLOAD -->
       <section class="section wrap" id="download">
-        <header class="sec-head reveal">
+        <header class="sec-head" data-reveal>
           <span class="eyebrow" data-t="dlEyebrow"></span>
           <h2 data-t="dlTitle"></h2>
           <p class="lead" data-t="dlLead"></p>
         </header>
-        <div class="release card reveal" id="release"></div>
+        <div class="release card" id="release" data-reveal></div>
       </section>
 
-      <section class="wrap cta reveal">
-        <img src="/logo.svg" alt="" width="72" height="72" />
-        <h2 data-t="ctaTitle"></h2>
-        <p class="lead" data-t="ctaLead"></p>
-        <a class="btn btn-primary" href="#download" data-t="heroPrimary"></a>
+      <section class="closing" aria-labelledby="cta-title">
+        <div class="wrap cta" data-reveal>
+          <h2 id="cta-title" data-t="ctaTitle"></h2>
+          <p class="lead" data-t="ctaLead"></p>
+          <a class="btn btn-primary" href="#download" data-t="heroPrimary"></a>
+        </div>
+        <div class="wrap wordmark-box" aria-hidden="true"><span class="wordmark" id="wordmark">JELLYARR</span></div>
       </section>
     </main>
 
     <footer class="footer">
       <div class="wrap foot-in">
         <div class="foot-brand">
-          <a class="brand" href="#top"><img src="/logo.svg" alt="" width="30" height="30" /><span>Jellyarr</span></a>
+          <a class="brand" href="#top"><img src="/logo.svg" alt="" width="28" height="28" /><span>Jellyarr</span></a>
           <p class="muted small" data-t="credits"></p>
         </div>
         <p class="muted small legal" data-t="legal"></p>
