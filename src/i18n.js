@@ -3,20 +3,20 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-190-4.67.0',
-  name: 'Jellyarr 4.67.0 (build 190)',
+  tag: 'build-192-4.68.0',
+  name: 'Jellyarr 4.68.0 (build 192)',
   date: '2026-12-10',
-  apkName: 'Jellyarr-v4.67.0-debug-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-190-4.67.0/Jellyarr-v4.67.0-debug-universal.apk`,
-  sizeMb: '15.3',
-  shaUrl: `${REPO}/releases/download/build-190-4.67.0/Jellyarr-v4.67.0-debug-universal.apk.sha256`,
+  apkName: 'Jellyarr-v4.68.0-debug-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-universal.apk`,
+  sizeMb: '15.6',
+  shaUrl: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '14.8', url: `${REPO}/releases/download/build-190-4.67.0/Jellyarr-v4.67.0-debug-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '14.8', url: `${REPO}/releases/download/build-190-4.67.0/Jellyarr-v4.67.0-debug-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '14.8', url: `${REPO}/releases/download/build-190-4.67.0/Jellyarr-v4.67.0-debug-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '15.1', url: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '15.0', url: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '15.1', url: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-x86_64.apk` },
   ],
   prerelease: false,
-  url: `${REPO}/releases/tag/build-190-4.67.0`,
+  url: `${REPO}/releases/tag/build-192-4.68.0`,
 };
 
 export const SERVICES = [
