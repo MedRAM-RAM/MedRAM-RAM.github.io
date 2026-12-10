@@ -61,7 +61,7 @@
             </a>
           </div>
           <dl class="readouts hero-in" style="--d:5" dir="ltr">
-            <div><dt>BUILD</dt><dd id="roBuild">build-192-4.68.0</dd></div>
+            <div><dt>BUILD</dt><dd id="roBuild">build-193-4.69.0</dd></div>
             <div><dt>APK</dt><dd id="roSize">15.6 MB</dd></div>
             <div><dt>UPTIME</dt><dd id="roUptime">00:00:00</dd></div>
           </dl>
@@ -72,23 +72,27 @@
             <div class="phone-notch"></div>
             <div class="screen" id="phoneScreen">
               <div class="app-bar">
-                <img src="/logo.svg" alt="" width="24" height="24" />
-                <b>Jellyarr</b>
-                <span class="mono small muted" id="phoneVer">v4.68.0</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></svg>
+                <b data-t="phone.title"></b>
+                <span class="bell"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"/></svg><i class="mono">3</i></span>
               </div>
-              <div class="app-card status">
-                <div class="row"><span class="live"><i></i><b data-t="phone.running"></b></span><span class="small muted"><span data-t="phone.uptime"></span> <b class="mono" id="uptime" dir="ltr">0s</b></span></div>
-                <div class="addr mono small" dir="ltr"><span class="muted">LAN</span> 192.168.1.20:8096</div>
+              <div class="app-status">
+                <span class="live"><i></i><b data-t="phone.running"></b></span>
+                <span class="small muted"><span data-t="phone.uptime"></span> <b class="mono" id="uptime" dir="ltr">0s</b></span>
               </div>
               <div class="app-card">
-                <div class="row"><b class="small" data-t="phone.services"></b><span class="small acc"><bdi class="mono" dir="ltr"><span id="svcCount">0</span>/5</bdi> <span data-t="phone.active"></span></span></div>
+                <div class="stat4" id="stat4"></div>
+                <svg class="spark" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true"><path id="sparkFill" class="spark-fill" d=""/><path id="sparkLine" class="spark-line" d=""/></svg>
+                <div class="bars" id="bars"></div>
+              </div>
+              <div class="app-card dl">
+                <div class="row"><b class="small" data-t="phone.downloads"></b><span class="small muted"><bdi class="mono" dir="ltr">21%</bdi> · <span data-t="phone.dlActive"></span></span></div>
+                <i class="bar"><b style="--v:21%"></b></i>
+              </div>
+              <div class="app-card">
+                <div class="row"><b class="small" data-t="phone.services"></b><span class="small acc"><bdi class="mono" dir="ltr"><span id="svcCount">0</span>/6</bdi></span></div>
                 <div class="app-tiles" id="phoneTiles"></div>
               </div>
-              <div class="app-card">
-                <b class="small" data-t="phone.system"></b>
-                <div class="meters" id="meters"></div>
-              </div>
-              <div class="app-btn" data-t="phone.open"></div>
               <nav class="app-tabs" aria-hidden="true" id="phoneTabs"></nav>
             </div>
           </div>

@@ -37,12 +37,24 @@ function applyStatic() {
   $('#langBtn').textContent = d.switchTo;
   $('#heroPills').innerHTML = d.heroPills.map((p) => `<li><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>${esc(p)}</li>`).join('');
   $('#stats').innerHTML = d.stats.map(([v, l], i) => `<div class="stat" data-reveal style="--i:${i}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  $('#phoneTabs').innerHTML = d.phone.tabs.map((x, i) => `<span class="${i ? '' : 'on'}"><i></i>${esc(x)}</span>`).join('');
-  const vals = [23, 61, 44];
-  $('#meters').innerHTML = d.phone.meters.map((m, i) => `<div class="meter"><span>${esc(m)}</span><span class="mono">${vals[i]}%</span><i><b style="--v:${vals[i]}%"></b></i></div>`).join('');
+  $('#phoneTabs').innerHTML = d.phone.tabs.map((x, i) => `<span class="${i === 1 ? 'on' : ''}"><svg viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="${TAB_ICONS[i]}"/></svg>${esc(x)}</span>`).join('');
+  const vals = ['23%', '61%', '41°', '2.4M'];
+  $('#stat4').innerHTML = d.phone.stats.map((m, i) => `<div><b class="mono" dir="ltr">${vals[i]}</b><span>${esc(m)}</span></div>`).join('');
+  const bars = [[d.phone.ram, '5.61 / 7.47 GB', 75, ''], [d.phone.storage, '214 / 227 GB', 94, 'hot']];
+  $('#bars').innerHTML = bars.map(([l, v, p, c]) => `<div class="meter ${c}"><span>${esc(l)}</span><span class="mono" dir="ltr">${v}</span><i><b style="--v:${p}%"></b></i></div>`).join('');
+  document.querySelectorAll('#phoneTiles .tile em').forEach((el) => { el.textContent = d.phone.on; });
   $('#devices').innerHTML = d.devices.map((x, i) => `<li><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="${DEVICE_ICONS[i]}"/></svg>${esc(x)}</li>`).join('');
   renderBadge();
 }
+
+// Menu, Home, Discover, Downloads, Settings: the app's own bottom-bar icons.
+const TAB_ICONS = [
+  'M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z',
+  'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+  'M12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm2.19 12.19L6 18l3.81-8.19L18 6z',
+  'M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z',
+  'M19.14 12.94a7 7 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.48-.41h-3.84a.5.5 0 0 0-.47.41l-.36 2.54a7 7 0 0 0-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58a7 7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z',
+];
 
 const DEVICE_ICONS = [
   'M3 5h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8v2h4v2H7v-2h4v-2H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2v8h16V7z',
@@ -53,14 +65,15 @@ const DEVICE_ICONS = [
 function renderBadge() {
   const v = versionOf(release.tag);
   $('#heroBadge').textContent = t().heroBadge.replace('{v}', v);
-  $('#phoneVer').textContent = `v${v}`;
   $('#roBuild').textContent = release.tag;
   $('#roSize').textContent = `${release.sizeMb} MB`;
 }
 
 /* ---------- phone preview: the app's home screen ---------- */
 function renderPhone() {
-  $('#phoneTiles').innerHTML = SERVICES.map((s) => `<span class="tile"><img src="${icon(s.id)}" alt="${s.name}" width="40" height="40" /></span>`).join('');
+  const tiles6 = [...SERVICES.map((s) => [icon(s.id), s.name]), ['icons/stremio.svg', 'Stremio']];
+  $('#phoneTiles').innerHTML = tiles6.map(([src, name]) => `<span class="tile"><img src="${src}" alt="" width="26" height="26" /><b>${name}</b><span class="st"><i></i><em>${esc(t().phone.on)}</em></span></span>`).join('');
+  drawSpark();
   const tiles = [...document.querySelectorAll('#phoneTiles .tile')];
   let n = 0;
   const light = () => {
@@ -79,6 +92,19 @@ function renderPhone() {
     $('#uptime').textContent = fmt(s);
     $('#roUptime').textContent = clock(s);
   }, 1000);
+}
+
+/* The CPU line of the stats card: a calm random walk that draws itself once. */
+function drawSpark() {
+  const pts = [];
+  let y = 26;
+  for (let i = 0; i <= 24; i++) {
+    y = Math.max(6, Math.min(34, y + Math.sin(i * 1.7) * 6 + (i % 5 === 0 ? -7 : 2)));
+    pts.push([i * 10, y]);
+  }
+  const line = pts.map(([x, v], i) => `${i ? 'L' : 'M'}${x} ${v.toFixed(1)}`).join(' ');
+  $('#sparkLine').setAttribute('d', line);
+  $('#sparkFill').setAttribute('d', `${line} L240 40 L0 40 Z`);
 }
 
 /* ---------- the stage: one phone becomes a home server ---------- */

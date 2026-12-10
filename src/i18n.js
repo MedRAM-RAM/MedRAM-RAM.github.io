@@ -3,20 +3,20 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-192-4.68.0',
-  name: 'Jellyarr 4.68.0 (build 192)',
+  tag: 'build-193-4.69.0',
+  name: 'Jellyarr 4.69.0 (build 193)',
   date: '2026-12-10',
-  apkName: 'Jellyarr-v4.68.0-debug-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-universal.apk`,
+  apkName: 'Jellyarr-v4.69.0-debug-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-193-4.69.0/Jellyarr-v4.69.0-debug-universal.apk`,
   sizeMb: '15.6',
-  shaUrl: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-universal.apk.sha256`,
+  shaUrl: `${REPO}/releases/download/build-193-4.69.0/Jellyarr-v4.69.0-debug-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '15.1', url: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '15.0', url: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '15.1', url: `${REPO}/releases/download/build-192-4.68.0/Jellyarr-v4.68.0-debug-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '15.1', url: `${REPO}/releases/download/build-193-4.69.0/Jellyarr-v4.69.0-debug-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '15.0', url: `${REPO}/releases/download/build-193-4.69.0/Jellyarr-v4.69.0-debug-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '15.1', url: `${REPO}/releases/download/build-193-4.69.0/Jellyarr-v4.69.0-debug-x86_64.apk` },
   ],
   prerelease: false,
-  url: `${REPO}/releases/tag/build-192-4.68.0`,
+  url: `${REPO}/releases/tag/build-193-4.69.0`,
 };
 
 export const SERVICES = [
@@ -56,7 +56,7 @@ export const T = {
     heroPrimary: 'تحميل أحدث إصدار',
     heroSecondary: 'المصدر على GitHub',
     phoneLabel: 'معاينة الشاشة الرئيسية في تطبيق Jellyarr',
-    phone: { running: 'الخادم يعمل', uptime: 'مدة التشغيل', services: 'الخدمات', active: 'نشطة', system: 'النظام', open: 'فتح JELLYFIN', meters: ['المعالج', 'الذاكرة', 'التخزين'], tabs: ['الرئيسية', 'اكتشف', 'التنزيلات', 'الوسائط', 'الإعدادات'] },
+    phone: { title: 'لوحة التحكم', running: 'السيرفر يعمل', uptime: 'مدة التشغيل', stats: ['المعالج', 'الذاكرة', 'الحرارة', 'الشبكة'], ram: 'الذاكرة', storage: 'التخزين', downloads: 'التنزيلات', dlActive: '1 نشط', services: 'الخدمات', on: 'يعمل', tabs: ['القائمة', 'الرئيسية', 'اكتشف', 'التنزيلات', 'الإعدادات'] },
     buildEyebrow: '01 · كيف يعمل',
     buildTitle: 'هاتف واحد يصبح خادمًا منزليًا',
     onlineLabel: 'خدمات متصلة',
@@ -220,7 +220,7 @@ export const T = {
     heroPrimary: 'Download latest release',
     heroSecondary: 'Source on GitHub',
     phoneLabel: 'Preview of the Jellyarr home screen',
-    phone: { running: 'Server running', uptime: 'Uptime', services: 'Services', active: 'active', system: 'System', open: 'OPEN JELLYFIN', meters: ['CPU', 'Memory', 'Storage'], tabs: ['Home', 'Discover', 'Downloads', 'Media', 'Settings'] },
+    phone: { title: 'Dashboard', running: 'Server running', uptime: 'Uptime', stats: ['CPU', 'Memory', 'Temp', 'Network'], ram: 'RAM', storage: 'Storage', downloads: 'Downloads', dlActive: '1 active', services: 'Services', on: 'Running', tabs: ['Menu', 'Home', 'Discover', 'Downloads', 'Settings'] },
     buildEyebrow: '01 · How it works',
     buildTitle: 'One phone becomes a home server',
     onlineLabel: 'services online',
