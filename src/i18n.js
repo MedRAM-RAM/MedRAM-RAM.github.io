@@ -3,20 +3,20 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-194-4.70.0',
-  name: 'Jellyarr 4.70.0 (build 194)',
+  tag: 'build-196-4.71.0',
+  name: 'Jellyarr 4.71.0 (build 196)',
   date: '2026-12-11',
-  apkName: 'Jellyarr-v4.70.0-debug-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-194-4.70.0/Jellyarr-v4.70.0-debug-universal.apk`,
+  apkName: 'Jellyarr-v4.71.0-debug-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-196-4.71.0/Jellyarr-v4.71.0-debug-universal.apk`,
   sizeMb: '15.6',
-  shaUrl: `${REPO}/releases/download/build-194-4.70.0/Jellyarr-v4.70.0-debug-universal.apk.sha256`,
+  shaUrl: `${REPO}/releases/download/build-196-4.71.0/Jellyarr-v4.71.0-debug-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '15.1', url: `${REPO}/releases/download/build-194-4.70.0/Jellyarr-v4.70.0-debug-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '15.1', url: `${REPO}/releases/download/build-194-4.70.0/Jellyarr-v4.70.0-debug-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '15.1', url: `${REPO}/releases/download/build-194-4.70.0/Jellyarr-v4.70.0-debug-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '15.1', url: `${REPO}/releases/download/build-196-4.71.0/Jellyarr-v4.71.0-debug-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '15.0', url: `${REPO}/releases/download/build-196-4.71.0/Jellyarr-v4.71.0-debug-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '15.1', url: `${REPO}/releases/download/build-196-4.71.0/Jellyarr-v4.71.0-debug-x86_64.apk` },
   ],
   prerelease: false,
-  url: `${REPO}/releases/tag/build-194-4.70.0`,
+  url: `${REPO}/releases/tag/build-196-4.71.0`,
 };
 
 export const SERVICES = [
@@ -101,7 +101,7 @@ export const T = {
       },
       transmission: {
         role: 'عميل تنزيل BitTorrent خفيف',
-        about: 'يتولى التنزيل في الخلفية مع تنظيف تلقائي وإعادة فحص تلقائية ووضع Wi-Fi فقط، ويمكنك التبديل منه إلى aria2 من شاشة التنزيلات.',
+        about: 'يتولى التنزيل في الخلفية مع تنظيف تلقائي وإعادة فحص تلقائية ووضع Wi-Fi فقط.',
         screens: ['التنزيلات النشطة', 'السرعة والأقران', 'التنظيف التلقائي', 'وضع Wi-Fi فقط', 'السجل'],
         sync: 'يصبح عميل التنزيل الافتراضي لـ Sonarr وRadarr ويضع الملفات في مجلد Downloads.',
       },
@@ -142,7 +142,7 @@ export const T = {
       ['الإعدادات › المزامنة', 'مزامنة كاملة بنتيجتها الحية، ومزامنة تلقائية عند تشغيل خدمة أو إيقافها، وإبقاء الحساب الموحّد مسجّلًا في كل الواجهات.'],
       ['مظهر تغيّره فعلاً', 'ثلاثة أنماط مختلفة (Jellyarr ولوني وغرفة التحكم)، وعشرة ألوان تمييز دائرية، وAMOLED أسود بالكامل للخلفية والبطاقات والأشرطة. الخلفية والبطاقات تأخذ درجة لونك المختار فلا يبقى لون قديم، والحواف حادة أو ناعمة أو مستديرة.'],
       ['قائمة دائرية وشريط أيقونات', 'تضغط «القائمة» فتنفتح الخدمات والشاشات كأيقونات حولها وتتحول الشرطات الثلاث إلى X بحركة سلسة. الشريط السفلي أيقونات فقط بثلاثة أشكال: عائم وخطي وجزيرة، ومربعات الخدمات في الرئيسية تُرتَّب كما تشاء: متوازن أو شبكة أو مضغوط أو قائمة.'],
-      ['Transmission أو aria2', 'شاشة تنزيلات واحدة لكل ما يُنزَّل، مع إيقاف وتشغيل الكل وتحديد عدة عناصر وحدود للسرعة. بدّل بين Transmission وaria2 بضغطة وتنتقل تنزيلاتك وحدودك ومتتبعاتها معك، وبحث كل الشاشات يظهر من زر البحث عند الحاجة فقط.'],
+      ['شاشة تنزيلات واحدة', 'شاشة تنزيلات واحدة لكل ما يُنزَّل، مع إيقاف وتشغيل الكل وتحديد عدة عناصر وحدود للسرعة ومتتبعات عامة تُضاف إلى كل تورنت، وبحث كل الشاشات يظهر من زر البحث عند الحاجة فقط.'],
     ],
     widgetTitle: 'تحكم من الشاشة الرئيسية',
     widgetLead: 'ويدجت يعرض حالة الخادم والعنوان والخدمات المتصلة، مع أزرار تشغيل وإيقاف وفتح الواجهة.',
@@ -268,7 +268,7 @@ export const T = {
       },
       transmission: {
         role: 'Lightweight BitTorrent download client',
-        about: 'Handles background downloads with auto-cleanup, auto-recheck and a Wi-Fi-only mode. Switch to aria2 from the Downloads screen any time.',
+        about: 'Handles background downloads with auto-cleanup, auto-recheck and a Wi-Fi-only mode.',
         screens: ['Active queue', 'Speed & peers', 'Auto-cleanup', 'Wi-Fi only', 'History'],
         sync: 'Registered as the download client for Sonarr and Radarr, staging files in Downloads.',
       },
@@ -309,7 +309,7 @@ export const T = {
       ['Settings › Sync', 'Full sync with its live result, automatic sync when a service starts or stops, and the unified account kept signed in everywhere.'],
       ['An appearance you can really change', 'Three clearly different styles (Jellyarr, Tonal and Control room), ten round accent colours and a truly black AMOLED mode for the background, cards and bars. The background and cards take the hue of your accent, so no old colour is left behind, and corners are sharp, soft or round.'],
       ['Radial menu and icon bar', 'Tap Menu and the services and screens fan out around it as icons while its three bars fold smoothly into an X. The bottom bar is icons only, in three looks: floating, line or island. Home service tiles can be laid out as balanced, grid, compact or list, in the order you want.'],
-      ['Transmission or aria2', 'One Downloads screen for everything that is downloading, with pause and start all, multi-select and speed limits. Switch between Transmission and aria2 in a tap and your downloads, limits and trackers move with you. Search on every screen opens from a button only when you need it.'],
+      ['One Downloads screen', 'One Downloads screen for everything that is downloading, with pause and start all, multi-select, speed limits and public trackers added to every torrent. Search on every screen opens from a button only when you need it.'],
     ],
     widgetTitle: 'Control it from the home screen',
     widgetLead: 'A widget shows server status, address and online services, with start, stop and web UI buttons.',
