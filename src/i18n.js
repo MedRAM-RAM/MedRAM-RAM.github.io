@@ -90,7 +90,7 @@ export const T = {
       radarr: {
         role: 'متابعة الأفلام والبحث والاستيراد والتسمية',
         about: 'يراقب الأفلام المطلوبة، يطابق ملفات الجودة، وينقل التنزيلات المكتملة إلى مكتبة Movies بتسمية موحّدة.',
-        screens: ['مكتبة الأفلام', 'إضافة فيلم', 'بحث تفاعلي', 'الطابور والسجل', 'تنظيم الملفات'],
+        screens: ['مكتبة الأفلام', 'إضافة فيلم', 'بحث تفاعلي', 'الطابور والسجل', 'الاستيراد اليدوي'],
         sync: 'يتشارك قواعد التسمية والاستيراد ومجلد التنزيل مع Transmission وJellyfin تلقائياً.',
       },
       prowlarr: {
@@ -101,7 +101,7 @@ export const T = {
       },
       transmission: {
         role: 'عميل تنزيل BitTorrent خفيف',
-        about: 'يتولى التنزيل في الخلفية مع تنظيف تلقائي وإعادة فحص تلقائية ووضع Wi-Fi فقط.',
+        about: 'يتولى التنزيل في الخلفية مع تنظيف تلقائي وإعادة فحص تلقائية ووضع Wi-Fi فقط، ويمكنك التبديل منه إلى aria2 من شاشة التنزيلات.',
         screens: ['التنزيلات النشطة', 'السرعة والأقران', 'التنظيف التلقائي', 'وضع Wi-Fi فقط', 'السجل'],
         sync: 'يصبح عميل التنزيل الافتراضي لـ Sonarr وRadarr ويضع الملفات في مجلد Downloads.',
       },
@@ -140,6 +140,9 @@ export const T = {
       ['ثبّت ما تحتاجه فقط', 'عند أول تشغيل تختار الخدمات التي تريدها، وJellyfin وحده أساسي. ثبّت الباقي أو أزله لاحقًا من الإعدادات متى شئت.'],
       ['تعافٍ بعد انقطاع الإنترنت', 'عند عودة الإنترنت تُعاد تشغيل الخدمات وتُختبر المفهرسات وعملاء التنزيل بنفسها، وتتكرر الفحوص حتى يعمل كل شيء.'],
       ['الإعدادات › المزامنة', 'مزامنة كاملة بنتيجتها الحية، ومزامنة تلقائية عند تشغيل خدمة أو إيقافها، وإبقاء الحساب الموحّد مسجّلًا في كل الواجهات.'],
+      ['مظهر تغيّره فعلاً', 'ثلاثة أنماط مختلفة (Jellyarr ولوني وغرفة التحكم)، وعشرة ألوان تمييز دائرية، وAMOLED أسود بالكامل للخلفية والبطاقات والأشرطة. الخلفية والبطاقات تأخذ درجة لونك المختار فلا يبقى لون قديم، والحواف حادة أو ناعمة أو مستديرة.'],
+      ['قائمة دائرية وشريط أيقونات', 'تضغط «القائمة» فتنفتح الخدمات والشاشات كأيقونات حولها وتتحول الشرطات الثلاث إلى X بحركة سلسة. الشريط السفلي أيقونات فقط بثلاثة أشكال: عائم وخطي وجزيرة، ومربعات الخدمات في الرئيسية تُرتَّب كما تشاء: متوازن أو شبكة أو مضغوط أو قائمة.'],
+      ['Transmission أو aria2', 'شاشة تنزيلات واحدة لكل ما يُنزَّل، مع إيقاف وتشغيل الكل وتحديد عدة عناصر وحدود للسرعة. بدّل بين Transmission وaria2 بضغطة وتنتقل تنزيلاتك وحدودك ومتتبعاتها معك، وبحث كل الشاشات يظهر من زر البحث عند الحاجة فقط.'],
     ],
     widgetTitle: 'تحكم من الشاشة الرئيسية',
     widgetLead: 'ويدجت يعرض حالة الخادم والعنوان والخدمات المتصلة، مع أزرار تشغيل وإيقاف وفتح الواجهة.',
@@ -198,7 +201,7 @@ export const T = {
     ctaLead: 'ثبّت Jellyarr، اضغط START SERVER، ثم «المزامنة الكاملة». هذا كل شيء.',
     legal:
       'Jellyarr لا يستضيف أي وسائط ولا يفهرسها ولا يوزعها. الخدمات المرافقة أدوات عامة، وأنت مسؤول عن استخدامها فقط مع محتوى يحق لك تنزيله والاحتفاظ به. Jellyarr مشروع مستقل وغير تابع لـ Jellyfin أو مشاريع Servarr أو Transmission أو Termux أو Microsoft أو Google.',
-    credits: 'مبني على Fishbowl لـ Sujal Achari (GPLv3) · تطوير MedRAM',
+    credits: 'تطوير MedRAM · مفتوح المصدر GPLv3',
     license: 'رخصة GNU GPL v3.0',
     addonCfg: 'إعداد إضافة Stremio',
   },
@@ -254,7 +257,7 @@ export const T = {
       radarr: {
         role: 'Movies: monitoring, search, import & renaming',
         about: 'Tracks wanted movies, matches quality profiles, and files completed downloads into Movies with consistent naming.',
-        screens: ['Movie library', 'Add movie', 'Interactive search', 'Queue & history', 'Organize files'],
+        screens: ['Movie library', 'Add movie', 'Interactive search', 'Queue & history', 'Manual import'],
         sync: 'Shares naming, import rules and the download folder with Transmission and Jellyfin automatically.',
       },
       prowlarr: {
@@ -265,7 +268,7 @@ export const T = {
       },
       transmission: {
         role: 'Lightweight BitTorrent download client',
-        about: 'Handles background downloads with auto-cleanup, auto-recheck and a Wi-Fi-only mode.',
+        about: 'Handles background downloads with auto-cleanup, auto-recheck and a Wi-Fi-only mode. Switch to aria2 from the Downloads screen any time.',
         screens: ['Active queue', 'Speed & peers', 'Auto-cleanup', 'Wi-Fi only', 'History'],
         sync: 'Registered as the download client for Sonarr and Radarr, staging files in Downloads.',
       },
@@ -304,6 +307,9 @@ export const T = {
       ['Install only what you need', 'On first launch you pick the services you want; only Jellyfin is required. Install or remove the rest later from Settings at any time.'],
       ['Outage recovery', 'When the internet comes back, the services are restarted and indexers and download clients are tested by themselves, round after round until everything works.'],
       ['Settings › Sync', 'Full sync with its live result, automatic sync when a service starts or stops, and the unified account kept signed in everywhere.'],
+      ['An appearance you can really change', 'Three clearly different styles (Jellyarr, Tonal and Control room), ten round accent colours and a truly black AMOLED mode for the background, cards and bars. The background and cards take the hue of your accent, so no old colour is left behind, and corners are sharp, soft or round.'],
+      ['Radial menu and icon bar', 'Tap Menu and the services and screens fan out around it as icons while its three bars fold smoothly into an X. The bottom bar is icons only, in three looks: floating, line or island. Home service tiles can be laid out as balanced, grid, compact or list, in the order you want.'],
+      ['Transmission or aria2', 'One Downloads screen for everything that is downloading, with pause and start all, multi-select and speed limits. Switch between Transmission and aria2 in a tap and your downloads, limits and trackers move with you. Search on every screen opens from a button only when you need it.'],
     ],
     widgetTitle: 'Control it from the home screen',
     widgetLead: 'A widget shows server status, address and online services, with start, stop and web UI buttons.',
@@ -362,7 +368,7 @@ export const T = {
     ctaLead: 'Install Jellyarr, tap START SERVER, then FULL SYNC. That is it.',
     legal:
       'Jellyarr does not host, index or distribute any media. The companion services are general-purpose tools; you are responsible for using them only with content you are allowed to download and keep. Jellyarr is an independent project and is not affiliated with Jellyfin, the Servarr projects, Transmission, Termux, Microsoft or Google.',
-    credits: 'Based on Fishbowl by Sujal Achari (GPLv3) · Developed by MedRAM',
+    credits: 'Developed by MedRAM · Open source GPLv3',
     license: 'GNU GPL v3.0 License',
     addonCfg: 'Stremio addon setup',
   },

@@ -10,6 +10,6 @@
 
 ## Working here
 - Plain HTML/CSS/JS with Vite: `npm ci && npx vite build`. Arabic and English texts live in `src/i18n.js`.
-- Footer credit must stay: "مبني على Fishbowl لـ Sujal Achari (GPLv3) · تطوير MedRAM". Do not mention the old
-  app (com.fishbowl.app, 2.x) anywhere else.
+- Footer credit: "تطوير MedRAM · مفتوح المصدر GPLv3". Do not mention the old upstream project or the old app
+  (com.fishbowl.app, 2.x) on the site; the upstream copyright notice lives in the app repo's THIRD_PARTY_LICENSES.md.
 - Service icons are the app's own logos in `public/icons/`.
