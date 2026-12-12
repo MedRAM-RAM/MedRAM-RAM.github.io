@@ -1,4 +1,4 @@
-# Notes for Claude Code (Jellyarr site)
+# Notes for Claude Code (Aurel Server site)
 
 ## Always publish
 - Work directly on `main` (GitHub Pages deploys only from `main`, via `.github/workflows/deploy.yml`).
