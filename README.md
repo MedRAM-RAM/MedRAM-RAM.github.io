@@ -1,6 +1,6 @@
-# Jellyarr Site
+# Aurel Server Site
 
-The showcase website for [Jellyarr](https://github.com/MedRAM-RAM/Jellyarr): Jellyfin and a complete *arr stack in one Android app.
+The showcase website for [Aurel Server](https://github.com/MedRAM-RAM/Jellyarr): Jellyfin and a complete *arr stack in one Android app.
 
 - Bilingual: Arabic (RTL, default) and English. Switch with the language button or `?lang=en`.
 - Interactive stack explorer, animated Full Sync demo, setup presets (indexers and quality profiles), storage layout, install guide.
