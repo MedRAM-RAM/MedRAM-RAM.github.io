@@ -3,20 +3,20 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Aurel/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-212-5.0.9',
-  name: 'Aurel Server 5.0.9 (build 212)',
+  tag: 'build-213-5.0.10',
+  name: 'Aurel Server 5.0.10 (build 213)',
   date: '2026-12-13',
-  apkName: 'AurelServer-v5.0.9-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-universal.apk`,
-  sizeMb: '15.5',
-  shaUrl: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-universal.apk.sha256`,
+  apkName: 'AurelServer-v5.0.10-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-universal.apk`,
+  sizeMb: '16.6',
+  shaUrl: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '15.0', url: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '15.0', url: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '15.0', url: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '16.1', url: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '16.0', url: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '16.1', url: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-x86_64.apk` },
   ],
   prerelease: false,
-  url: `${REPO}/releases/tag/build-212-5.0.9`,
+  url: `${REPO}/releases/tag/build-213-5.0.10`,
 };
 
 export const SERVICES = [
@@ -131,7 +131,7 @@ export const T = {
       ['أتمتة ذكية', 'تنظيف وإعادة فحص تلقائي في Transmission، بحث تلقائي عن الحلقات المفقودة، ووضع Wi-Fi فقط.'],
       ['تحديثات داخل التطبيق', 'من الإصدارات المستقرة فقط، تنزيل في الخلفية، وتثبيت مباشر من الإشعار. يمكن إيقافها بخيار واحد.'],
       ['نسخ احتياطي واستعادة', 'نسخة كاملة لإعدادات وقواعد بيانات كل الخدمات، جاهزة للنقل إلى جهاز آخر.'],
-      ['عربي وإنجليزي', 'واجهة كاملة من اليمين لليسار، وثيم Aurel Server النيلي افتراضيًا، مع الفاتح والأسود AMOLED والألوان الديناميكية.'],
+      ['12 لغة للواجهة', 'اختر لغتك من الإعدادات ← المظهر أو اتبع لغة الجهاز. تدعم العربية اتجاه الكتابة من اليمين إلى اليسار.'],
       ['ويدجت ومربع إعدادات سريعة', 'شغّل الخادم وأوقفه وتابع حالة الخدمات من الشاشة الرئيسية مباشرة.'],
       ['اكتشف وأضف بلمسة', 'تصفّح الأفلام والمسلسلات الرائجة والجديدة والأعلى تقييمًا، وابحث، وأضف أي عمل إلى مكتبتك فيبدأ تنزيله تلقائيًا. وللمسلسلات تختار ما تنزّله: المسلسل كاملًا، آخر موسم، الحلقات القادمة، الحلقات الناقصة، أو مواسم بعينها.'],
       ['إضافة Stremio وNuvio', 'شغّل مكتبة Jellyfin مباشرة من Stremio أو Nuvio، مع ترجمات من SubDL وOpenSubtitles وغيرهما تُفحص وتُزامَن مع الملف تلقائيًا. تحفظ الإضافة موضعك في Jellyfin (متابعة المشاهدة) وتعلّم ما تنهيه كمُشاهَد. أو استعمل أي تطبيق يتصل بسيرفر Jellyfin.'],
@@ -298,7 +298,7 @@ export const T = {
       ['Smart automation', 'Transmission auto-cleanup and auto-recheck, automatic missing-episode search, Wi-Fi-only mode.'],
       ['In-app updates', 'Stable releases only, background download, install straight from the notification. One switch turns it off.'],
       ['Backup & restore', 'A full copy of every service configuration and database, ready to move to another device.'],
-      ['Arabic & English', 'Full right-to-left layout, the indigo Aurel Server theme by default, plus light, AMOLED black and dynamic colours.'],
+      ['12 interface languages', 'Choose your language in Settings → Appearance or follow your device. Arabic uses a right-to-left layout.'],
       ['Widgets & quick tile', 'Start, stop and watch every service right from the home screen.'],
       ['Discover and add in a tap', 'Browse popular, new and top-rated movies and series, search, and add any title to your library so it downloads on its own. For a series you choose what to get: the whole series, the latest season, future episodes, missing episodes, or seasons you pick.'],
       ['Stremio and Nuvio addon', 'Play your Jellyfin library straight from Stremio or Nuvio, with subtitles from SubDL, OpenSubtitles and others that are checked and synced to the file automatically. The addon saves where you are in Jellyfin (continue watching) and marks what you finish as watched. Or use any app that connects to a Jellyfin server.'],
