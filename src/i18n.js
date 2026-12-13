@@ -1,22 +1,22 @@
-export const REPO = 'https://github.com/MedRAM-RAM/Jellyarr';
+export const REPO = 'https://github.com/MedRAM-RAM/Aurel';
 export const RELEASES = `${REPO}/releases`;
-export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Jellyarr/releases?per_page=6';
+export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Aurel/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-207-5.0.6',
-  name: 'Aurel Server 5.0.6 (build 207)',
-  date: '2026-12-12',
-  apkName: 'AurelServer-v5.0.6-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-207-5.0.6/AurelServer-v5.0.6-universal.apk`,
-  sizeMb: '16.2',
-  shaUrl: `${REPO}/releases/download/build-207-5.0.6/AurelServer-v5.0.6-universal.apk.sha256`,
+  tag: 'build-212-5.0.9',
+  name: 'Aurel Server 5.0.9 (build 212)',
+  date: '2026-12-13',
+  apkName: 'AurelServer-v5.0.9-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-universal.apk`,
+  sizeMb: '15.5',
+  shaUrl: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '15.7', url: `${REPO}/releases/download/build-207-5.0.6/AurelServer-v5.0.6-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '15.7', url: `${REPO}/releases/download/build-207-5.0.6/AurelServer-v5.0.6-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '15.7', url: `${REPO}/releases/download/build-207-5.0.6/AurelServer-v5.0.6-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '15.0', url: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '15.0', url: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '15.0', url: `${REPO}/releases/download/build-212-5.0.9/AurelServer-v5.0.9-x86_64.apk` },
   ],
-  prerelease: true,
-  url: `${REPO}/releases/tag/build-207-5.0.6`,
+  prerelease: false,
+  url: `${REPO}/releases/tag/build-212-5.0.9`,
 };
 
 export const SERVICES = [
