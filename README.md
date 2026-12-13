@@ -1,10 +1,10 @@
-# Aurel Server Site
+# Aurel Site
 
-The showcase website for [Aurel Server](https://github.com/MedRAM-RAM/Jellyarr): Jellyfin and a complete *arr stack in one Android app.
+The showcase website for [Aurel](https://github.com/MedRAM-RAM/Aurel): Jellyfin and a complete *arr stack in one Android app.
 
 - Bilingual: Arabic (RTL, default) and English. Switch with the language button or `?lang=en`.
-- Interactive stack explorer, animated Full Sync demo, setup presets (indexers and quality profiles), storage layout, install guide.
-- Latest release (APK + SHA-256) loaded live from the GitHub API, with a built-in fallback.
+- Interactive stack explorer, step-by-step Full Sync demo, setup presets (indexers and quality profiles), storage layout, install guide.
+- Latest stable release (APK + SHA-256 when available) loaded live from the GitHub API, with a built-in fallback.
 - Plain HTML/CSS/JS built with Vite. No framework, no runtime dependencies.
 
 ## Develop
