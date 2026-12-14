@@ -3,20 +3,20 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Aurel/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-213-5.0.10',
-  name: 'Aurel Server 5.0.10 (build 213)',
-  date: '2026-12-13',
-  apkName: 'AurelServer-v5.0.10-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-universal.apk`,
+  tag: 'build-220-5.0.14-beta.1',
+  name: 'Aurel Server 5.0.14-beta.1 (build 220)',
+  date: '2026-12-14',
+  apkName: 'AurelServer-v5.0.14-beta.1-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-220-5.0.14-beta.1/AurelServer-v5.0.14-beta.1-universal.apk`,
   sizeMb: '16.6',
-  shaUrl: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-universal.apk.sha256`,
+  shaUrl: `${REPO}/releases/download/build-220-5.0.14-beta.1/AurelServer-v5.0.14-beta.1-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '16.1', url: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '16.0', url: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '16.1', url: `${REPO}/releases/download/build-213-5.0.10/AurelServer-v5.0.10-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '16.1', url: `${REPO}/releases/download/build-220-5.0.14-beta.1/AurelServer-v5.0.14-beta.1-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '16.0', url: `${REPO}/releases/download/build-220-5.0.14-beta.1/AurelServer-v5.0.14-beta.1-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '16.1', url: `${REPO}/releases/download/build-220-5.0.14-beta.1/AurelServer-v5.0.14-beta.1-x86_64.apk` },
   ],
-  prerelease: false,
-  url: `${REPO}/releases/tag/build-213-5.0.10`,
+  prerelease: true,
+  url: `${REPO}/releases/tag/build-220-5.0.14-beta.1`,
 };
 
 export const SERVICES = [
