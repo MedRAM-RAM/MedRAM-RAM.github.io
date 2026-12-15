@@ -3,20 +3,20 @@ export const RELEASES = `${REPO}/releases`;
 export const API_RELEASES = 'https://api.github.com/repos/MedRAM-RAM/Aurel/releases?per_page=6';
 
 export const FALLBACK_RELEASE = {
-  tag: 'build-224-5.0.14',
-  name: 'Aurel Server 5.0.14 (build 224)',
-  date: '2026-12-14',
-  apkName: 'AurelServer-v5.0.14-universal.apk',
-  apkUrl: `${REPO}/releases/download/build-224-5.0.14/AurelServer-v5.0.14-universal.apk`,
+  tag: 'build-228-5.0.15-beta.3',
+  name: 'Aurel Server 5.0.15-beta.3 (build 228)',
+  date: '2026-12-15',
+  apkName: 'AurelServer-v5.0.15-beta.3-universal.apk',
+  apkUrl: `${REPO}/releases/download/build-228-5.0.15-beta.3/AurelServer-v5.0.15-beta.3-universal.apk`,
   sizeMb: '16.6',
-  shaUrl: `${REPO}/releases/download/build-224-5.0.14/AurelServer-v5.0.14-universal.apk.sha256`,
+  shaUrl: `${REPO}/releases/download/build-228-5.0.15-beta.3/AurelServer-v5.0.15-beta.3-universal.apk.sha256`,
   builds: [
-    { abi: 'arm64-v8a', sizeMb: '16.1', url: `${REPO}/releases/download/build-224-5.0.14/AurelServer-v5.0.14-arm64-v8a.apk` },
-    { abi: 'armeabi-v7a', sizeMb: '16.0', url: `${REPO}/releases/download/build-224-5.0.14/AurelServer-v5.0.14-armeabi-v7a.apk` },
-    { abi: 'x86_64', sizeMb: '16.1', url: `${REPO}/releases/download/build-224-5.0.14/AurelServer-v5.0.14-x86_64.apk` },
+    { abi: 'arm64-v8a', sizeMb: '16.1', url: `${REPO}/releases/download/build-228-5.0.15-beta.3/AurelServer-v5.0.15-beta.3-arm64-v8a.apk` },
+    { abi: 'armeabi-v7a', sizeMb: '16.1', url: `${REPO}/releases/download/build-228-5.0.15-beta.3/AurelServer-v5.0.15-beta.3-armeabi-v7a.apk` },
+    { abi: 'x86_64', sizeMb: '16.1', url: `${REPO}/releases/download/build-228-5.0.15-beta.3/AurelServer-v5.0.15-beta.3-x86_64.apk` },
   ],
-  prerelease: false,
-  url: `${REPO}/releases/tag/build-224-5.0.14`,
+  prerelease: true,
+  url: `${REPO}/releases/tag/build-228-5.0.15-beta.3`,
 };
 
 export const SERVICES = [
@@ -125,7 +125,7 @@ export const T = {
     feats: [
       ['حساب واحد لكل الخدمات', 'اسم مستخدم وكلمة مرور واحدة تحمي Jellyfin وSonarr وRadarr وProwlarr وTransmission من إعدادات الأمان والهوية. تسجيل الخروج يُخرجك فعلاً من كل الواجهات.'],
       ['عملاء مدمجون بالكامل', 'المكتبة، الإضافة، البحث التفاعلي، التقويم، الطابور، السجل، المطلوب والنظام. شاشات كاملة لكل خدمة داخل التطبيق، بدون فتح المتصفح.'],
-      ['إعدادات جاهزة بضغطة', 'اختر من «إعدادات جاهزة» مفهرسات Prowlarr عامة (تُختبر عند الإضافة) وملفات جودة لـ Radarr وSonarr بأحجام مناسبة: موفّر 720p، متوازن 1080p، عالٍ 4K، مع فلاتر تحجب CAM و3D والترجمة المدمجة. لا تُمَس ملفاتك الخاصة.'],
+      ['جودة التنزيل في مكان واحد', 'شاشة واحدة في «الوسائط» تعرض ملف الجودة الذي تعطيه Radarr وSonarr للعناوين الجديدة، وتضبط الدقة ومستوى الحجم، ومعها فلاتر تحجب CAM و3D والترجمة المدمجة، وحدود الحجم بالميغابايت، وملفات جاهزة إضافية: موفّر 720p، متوازن 1080p، عالٍ 4K. تطبيق واحد يكتب كل شيء، ولا تُمَس ملفاتك الخاصة. مفهرسات Prowlarr الجاهزة في «الإعدادات ← المفهرسات».'],
       ['تخزين متعدد الأقراص', 'شاهد مكتباتك بمساراتها وأحجامها والقرص الذي تعيش عليه، وانقلها إلى بطاقة SD أو قرص USB ليُحدَّث Jellyfin وRadarr وSonarr تلقائياً.'],
       ['استيراد بأدوات Radarr وSonarr', 'يستورد Radarr وSonarr التنزيلات المكتملة بنفسيهما. وما لم يُستورد تجده في الوسائط › الاستيراد: اختر الفيلم أو المسلسل والحلقات، ثم انسخ أو انقل.'],
       ['أتمتة ذكية', 'تنظيف وإعادة فحص تلقائي في Transmission، بحث تلقائي عن الحلقات المفقودة، ووضع Wi-Fi فقط.'],
@@ -170,7 +170,7 @@ export const T = {
       ['امنح الصلاحيات', 'اسمح بالوصول لكل الملفات لتقرأ الخدمات وتكتب في مجلدات الوسائط، واجعل استخدام البطارية غير مقيّد حتى لا يوقف أندرويد الخادم.'],
       ['التجهيز الأول', 'افتح Aurel Server وانتظر قليلاً حتى تُفك البيئة التشغيلية لمرة واحدة.'],
       ['أنشئ الحساب الموحّد', 'أدخل اسم المستخدم وكلمة المرور عند الطلب، ثم اضغط START SERVER.'],
-      ['اختر الخدمات واربطها', 'في شاشة البداية اختر الخدمات التي تريدها (Jellyfin أساسي) أو ثبّتها لاحقًا من الإعدادات، ثم اضغط «المزامنة الكاملة»، واختيارياً «إعدادات جاهزة» لإضافة المفهرسات وملف جودة. يصبح Jellyfin متاحاً على http://<phone-ip>:8096.'],
+      ['اختر الخدمات واربطها', 'في شاشة البداية اختر الخدمات التي تريدها (Jellyfin أساسي) أو ثبّتها لاحقًا من الإعدادات، ثم اضغط «المزامنة الكاملة»، واختيارياً أضف المفهرسات من «الإعدادات ← المفهرسات» واضبط «الوسائط ← جودة التنزيل». يصبح Jellyfin متاحاً على http://<phone-ip>:8096.'],
     ],
     buildReq: 'المتطلبات: JDK 17+ · Android SDK 36 · NDK 29',
     copy: 'نسخ',
@@ -292,7 +292,7 @@ export const T = {
     feats: [
       ['One account for every service', 'A single username and password protects Jellyfin, Sonarr, Radarr, Prowlarr and Transmission from Settings › Security & Identity. Signing out really signs you out.'],
       ['Full built-in clients', 'Library, add, interactive search, calendar, queue, history, wanted and system. Complete screens for each service, no browser tabs.'],
-      ['Ready-made setup presets', 'Pick Prowlarr public indexers (tested when added) and Radarr/Sonarr quality profiles with sensible size limits from SETUP PRESETS: Saver 720p, Balanced 1080p, High 4K, plus filters that block CAM, 3D and hardcoded subs. Your own profiles are never touched.'],
+      ['Download quality in one place', 'One screen in Media shows the profile Radarr and Sonarr give to new titles and sets the resolution and size level, with filters that block CAM, 3D and hardcoded subs, the exact MB limits, and extra ready-made profiles: Saver 720p, Balanced 1080p, High 4K. One APPLY writes all of it and your own profiles are never touched. The ready-made Prowlarr indexers are in Settings > Indexers.'],
       ['Multi-drive storage', 'See libraries by path, size and drive. Move them to an SD card or USB drive and Jellyfin, Radarr and Sonarr update automatically.'],
       ['Import with Radarr and Sonarr', 'Radarr and Sonarr import finished downloads themselves. Anything they skipped waits in Media › Import: pick the movie or series and episodes, then copy or move.'],
       ['Smart automation', 'Transmission auto-cleanup and auto-recheck, automatic missing-episode search, Wi-Fi-only mode.'],
@@ -337,7 +337,7 @@ export const T = {
       ['Grant permissions', 'Allow All files access so services can read and write your media, and set battery usage to Unrestricted so Android keeps the server alive.'],
       ['First-run setup', 'Open Aurel Server and wait a moment while the runtime is unpacked, once.'],
       ['Create the unified account', 'Enter a username and password when asked, then tap START SERVER.'],
-      ['Pick & wire services', 'On the first-run screen pick the services you want (Jellyfin is required) or install them later from Settings, then tap FULL SYNC, and optionally SETUP PRESETS for indexers and a quality profile. Jellyfin is then at http://<phone-ip>:8096.'],
+      ['Pick & wire services', 'On the first-run screen pick the services you want (Jellyfin is required) or install them later from Settings, then tap FULL SYNC, and optionally add indexers in Settings > Indexers and set Media > Download quality. Jellyfin is then at http://<phone-ip>:8096.'],
     ],
     buildReq: 'Requirements: JDK 17+ · Android SDK 36 · NDK 29',
     copy: 'Copy',
